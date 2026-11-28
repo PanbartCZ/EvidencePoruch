@@ -86,9 +86,15 @@
                 <a href="{{ route('home') }}" class="flex items-center gap-3 px-3 py-2 bg-emerald-100/60 rounded-lg text-slate-800 font-semibold text-sm">
                     <span>Přehled</span>
                 </a>
-                <button onclick="openCreateModal()" class="w-full text-left flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-emerald-100/40 rounded-lg text-sm cursor-pointer">
-                    <span>Nahlásit Poruchu</span>
-                </button>
+                @if(request()->routeIs('home'))
+    <button onclick="openCreateModal()" class="w-full text-left flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-emerald-100/40 rounded-lg text-sm cursor-pointer">
+        <span>Nahlásit Poruchu</span>
+    </button>
+@else
+    <a href="{{ route('home', ['nahlasit' => 1]) }}" class="w-full text-left flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-emerald-100/40 rounded-lg text-sm">
+        <span>Nahlásit Poruchu</span>
+    </a>
+@endif
                 <a href="{{ route('poruchy.index') }}" class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-emerald-100/40 rounded-lg text-sm">
                     <span>Detailní Poruchy</span>
                 </a>

@@ -6,6 +6,14 @@
     <title>Hlášení Poruch</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+     @vite(['resources/js/app.js'])
+<style>
+    @keyframes toast-in { from { opacity: 0; transform: translateX(2rem); } to { opacity: 1; transform: none; } }
+    @keyframes toast-progress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    .animate-toast-in { animation: toast-in .3s ease-out; }
+    .animate-toast-progress { animation: toast-progress 5s linear forwards; }
+</style>
 </head>
 <body class="bg-slate-100 font-sans text-slate-800 antialiased mobile-has-nav">
 
@@ -20,6 +28,8 @@
             default   => 'bg-sky-100 text-sky-900',
         };
     @endphp
+    {{-- ===== TOAST ===== --}}
+
 
     @include('partials.mobile-nav')
 
@@ -98,33 +108,34 @@
             </header>
 
             <!-- Obsah -->
-            <main class="flex-1 md:overflow-y-auto p-4 sm:p-6">
+             <div class="flex-1 flex flex-col md:overflow-y-auto">
+             <main class="flex-1 p-4 sm:p-6">
 
                 <!-- Zpráva o úspěchu -->
-                @if(session('success'))
-                    <div class="mb-4 p-4 bg-emerald-100 border border-emerald-300 text-emerald-800 rounded-lg text-sm flex justify-between items-center">
-                        <span>{{ session('success') }}</span>
-                        <button onclick="this.parentElement.remove()" class="font-bold cursor-pointer">&times;</button>
-                    </div>
-                @endif
+                @php
+    $toast = null;
+    if (session('success'))            $toast = ['success', session('success')];
+    elseif (session('success_heslo'))  $toast = ['success', session('success_heslo')];
+    elseif (session('error'))          $toast = ['error', session('error')];
+    elseif ($errors->any())            $toast = ['error', $errors->first() . ($errors->count() > 1 ? ' (+' . ($errors->count() - 1) . ' dalších)' : '')];
 
-                <!-- Chybová zpráva -->
-                @if(session('error'))
-                    <div class="mb-4 p-4 bg-red-100 border border-red-300 text-red-800 rounded-lg text-sm flex justify-between items-center">
-                        <span>{{ session('error') }}</span>
-                        <button onclick="this.parentElement.remove()" class="font-bold cursor-pointer">&times;</button>
-                    </div>
-                @endif
+    $toastStyles = [
+        'success' => ['border' => 'border-emerald-500', 'text' => 'text-emerald-500', 'bar' => 'bg-emerald-500', 'icon' => 'bi-check-circle-fill'],
+        'error'   => ['border' => 'border-red-500',     'text' => 'text-red-500',     'bar' => 'bg-red-500',     'icon' => 'bi-exclamation-triangle-fill'],
+    ];
+@endphp
 
-                @if($errors->any())
-                    <div class="mb-4 p-4 bg-red-100 border border-red-300 text-red-800 rounded-lg text-sm">
-                        <ul class="list-disc list-inside">
-                            @foreach($errors->all() as $err)
-                                <li>{{ $err }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+@if($toast)
+    @php $t = $toastStyles[$toast[0]]; @endphp
+    <div id="toast" role="alert" data-closing="false"
+         class="animate-toast-in fixed inset-x-4 top-5 z-[1000] flex items-center gap-3 overflow-hidden rounded-xl border-l-4 bg-white py-3.5 pl-4 pr-3 text-[#1f2a44] shadow-xl transition duration-300 data-[closing=true]:translate-x-8 data-[closing=true]:opacity-0 sm:inset-x-auto sm:right-5 sm:min-w-[300px] sm:max-w-[420px] {{ $t['border'] }}">
+        <i class="bi {{ $t['icon'] }} text-xl {{ $t['text'] }}"></i>
+        <span class="flex-1 text-sm font-medium">{{ $toast[1] }}</span>
+        <button type="button" data-toast-close aria-label="Zavřít"
+                class="cursor-pointer px-1 text-xl leading-none text-gray-400 transition hover:text-gray-800">&times;</button>
+        <div class="animate-toast-progress absolute bottom-0 left-0 h-[3px] w-full origin-left opacity-30 {{ $t['bar'] }}"></div>
+    </div>
+@endif
 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 sm:mb-6">
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Přehled Hlášení</h1>
@@ -345,7 +356,8 @@
                 </div>
 
             </main>
-        </div>
+            @include('footer')
+        </div></div>
     </div>
 
     <!-- MODAL - NOVÉ HLÁŠENÍ -->
@@ -423,10 +435,10 @@
     <div id="editModal" class="fixed inset-0 bg-black/40 hidden flex items-end sm:items-center justify-center p-3 sm:p-4 z-[950]">
         <div class="bg-white rounded-2xl sm:rounded-xl shadow-lg w-full max-w-md max-h-[88dvh] overflow-y-auto p-5 sm:p-6">
             <h3 class="text-lg font-bold mb-4">Upravit Poruchu</h3>
-            <form id="editForm" method="POST" class="space-y-4">
-                @csrf
-                @method('PUT')
-                <input type="hidden" name="redirect_to" value="home">
+            <form action="" id="editForm" method="POST" class="space-y-4">
+    @csrf
+    @method('PUT')
+    <input type="hidden" name="redirect_to" value="home">
                 <div>
                     <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Budova / Místnost</label>
                     <input type="text" id="edit_lokace" name="Lokace" required class="w-full border p-2.5 sm:p-2 rounded-lg text-sm">
@@ -515,7 +527,8 @@
         function openEditModalById(id) {
             const p = poruchyData[id];
             if (!p) return;
-            document.getElementById('editForm').action = '/poruchy/' + p.IDPorucha;
+            document.getElementById('editForm').action =
+    "{{ route('poruchy.update', ['porucha' => '__ID__']) }}".replace('__ID__', p.IDPorucha);
             document.getElementById('edit_lokace').value = p.Lokace || '';
             document.getElementById('edit_kategorie').value = p.IDKategorie || '';
             document.getElementById('edit_priorita').value = p.Priorita || 'Střední';
@@ -529,6 +542,18 @@
         }
         @endif
     </script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('nahlasit') === '1') {
+            openCreateModal();
 
+            // odstraní parametr z URL, ať se modal neotevře znovu po refreshi
+            params.delete('nahlasit');
+            const qs = params.toString();
+            history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : ''));
+        }
+    });
+</script>
 </body>
 </html>
