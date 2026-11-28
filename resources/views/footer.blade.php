@@ -118,11 +118,25 @@
                         <i class="bi bi-shield-lock"></i> Ochrana soukromí
                     </a>
                     <span>v1.0</span>
-                    <button type="button" aria-label="Nahoru"
-                            onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-                            class="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#d6dde9] transition hover:border-[#1f7fc4] hover:text-[#1f7fc4]">
-                        <i class="bi bi-arrow-up"></i>
-                    </button>
+                    <button type="button" aria-label="Nahoru" data-scroll-top
+        class="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#d6dde9] transition hover:border-[#1f7fc4] hover:text-[#1f7fc4]">
+    <i class="bi bi-arrow-up"></i>
+</button>
+
+<script>
+    document.querySelector('[data-scroll-top]').addEventListener('click', function () {
+        let el = this.parentElement;
+        while (el) {
+            const overflowY = getComputedStyle(el).overflowY;
+            if ((overflowY === 'auto' || overflowY === 'scroll') && el.scrollHeight > el.clientHeight) {
+                el.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            el = el.parentElement;
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
                 </div>
             </div>
         </div>

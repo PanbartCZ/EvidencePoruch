@@ -79,9 +79,11 @@
                 @endif
                 <form method="POST" action="{{ route('odhlaseni') }}">
                     @csrf
-                    <button type="submit" class="flex items-center gap-2 text-slate-600 hover:text-slate-900 text-sm font-medium cursor-pointer">
-                        <span>Odhlásit</span>
-                    </button>
+                    <button type="submit"
+        class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-red-200 bg-white text-red-600 text-sm font-semibold shadow-sm transition hover:bg-red-50 hover:border-red-300 hover:text-red-700 cursor-pointer">
+    <i class="bi bi-box-arrow-right text-base"></i>
+    <span>Odhlásit</span>
+</button>
                 </form>
             </div>
         </aside>
