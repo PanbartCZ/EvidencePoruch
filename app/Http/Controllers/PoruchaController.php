@@ -6,6 +6,7 @@ use App\Models\KategoriePoruchy;
 use App\Models\Porucha;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PoruchaController extends Controller
 {
@@ -40,7 +41,17 @@ class PoruchaController extends Controller
             'IDKategorie'    => 'required|exists:kategorie_poruch,IDKategorie',
             'Status_poruchy' => 'nullable|string|in:Nové,V řešení,Vyřešeno',
             'IDTechnik'      => 'nullable|exists:users,id',
+            'Fotografie'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
+        ], [
+            'Fotografie.uploaded' => 'Fotografii se nepodařilo nahrát (soubor je pravděpodobně příliš velký).',
+            'Fotografie.image'    => 'Příloha musí být obrázek.',
+            'Fotografie.mimes'    => 'Fotografie musí být ve formátu JPG, PNG nebo WebP.',
+            'Fotografie.max'      => 'Fotografie může mít maximálně 5 MB.',
         ]);
+
+        $fotografie = $request->hasFile('Fotografie')
+            ? $request->file('Fotografie')->store('poruchy', 'public')
+            : null;
 
         // Běžný uživatel může vložit poruchu VŽDY jen jako "Nové" bez přiřazeného technika
         $status = ($user && $user->isStaff())
@@ -56,6 +67,7 @@ class PoruchaController extends Controller
             'Priorita'        => $validated['Priorita'],
             'Lokace'          => $validated['Lokace'],
             'Popis'           => $validated['Popis'] ?? null,
+            'Fotografie'      => $fotografie,
             'Datum_nahlaseni' => now(),
             'IDUzivatel'      => $user->id,
             'IDKategorie'     => $validated['IDKategorie'],
@@ -129,6 +141,11 @@ class PoruchaController extends Controller
         abort_unless($request->user()?->isAdmin(), 403, 'Smazat poruchu může pouze správce.');
 
         $porucha = Porucha::findOrFail($id);
+
+        if ($porucha->Fotografie) {
+            Storage::disk('public')->delete($porucha->Fotografie);
+        }
+
         $porucha->delete();
 
         if ($request->input('redirect_to') === 'home') {

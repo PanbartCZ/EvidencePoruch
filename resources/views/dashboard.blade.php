@@ -366,7 +366,7 @@
     <div id="createModal" class="fixed inset-0 bg-black/40 hidden flex items-end sm:items-center justify-center p-3 sm:p-4 z-[950]">
         <div class="bg-white rounded-2xl sm:rounded-xl shadow-lg w-full max-w-md max-h-[88dvh] overflow-y-auto p-5 sm:p-6">
             <h3 class="text-lg font-bold mb-4">Nové Hlášení Poruchy</h3>
-            <form action="{{ route('poruchy.store') }}" method="POST" class="space-y-4">
+            <form action="{{ route('poruchy.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                 @csrf
                 <input type="hidden" name="redirect_to" value="home">
                 <div>
@@ -396,6 +396,11 @@
                 <div>
                     <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Popis závady</label>
                     <textarea name="Popis" rows="3" placeholder="Stručně popište problém..." class="w-full border p-2.5 sm:p-2 rounded-lg text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Fotografie (volitelné)</label>
+                    <input type="file" name="Fotografie" accept="image/jpeg,image/png,image/webp" class="w-full border p-2 rounded-lg text-sm bg-white file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:bg-slate-100 file:text-slate-700 file:text-xs">
+                    <p class="mt-1 text-xs text-slate-400">JPG, PNG nebo WebP, max. 5 MB.</p>
                 </div>
 
                 @if($isStaff)

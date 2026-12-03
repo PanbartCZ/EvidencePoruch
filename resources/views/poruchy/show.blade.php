@@ -57,6 +57,14 @@
                     <p class="mt-1 text-gray-800 whitespace-pre-line">{{ $porucha->Popis }}</p>
                 </div>
             @endif
+            @if($porucha->fotografie_url)
+                <div class="sm:col-span-2 pt-2 border-t border-gray-200">
+                    <strong>Fotografie:</strong>
+                    <a href="{{ $porucha->fotografie_url }}" target="_blank" rel="noopener" class="block mt-2">
+                        <img src="{{ $porucha->fotografie_url }}" alt="Fotografie poruchy #{{ $porucha->IDPorucha }}" class="max-h-96 w-auto max-w-full rounded-lg border border-gray-200">
+                    </a>
+                </div>
+            @endif
         </div>
 
         @if($isStaff)

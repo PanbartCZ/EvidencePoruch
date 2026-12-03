@@ -12,7 +12,7 @@
     <div class="max-w-2xl mx-auto bg-white p-5 sm:p-6 rounded-xl shadow">
         <h1 class="text-xl sm:text-2xl font-bold mb-5 sm:mb-6 text-slate-800">Nahlásit novou poruchu</h1>
 
-        <form action="{{ route('poruchy.store') }}" method="POST">
+        <form action="{{ route('poruchy.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <div class="mb-4">
@@ -43,6 +43,15 @@
             <div class="mb-4">
                 <label class="block font-medium text-sm mb-1">Popis závady</label>
                 <textarea name="Popis" rows="3" class="w-full border border-slate-300 p-2.5 sm:p-2 rounded-lg text-sm" placeholder="Popište podrobněji, co nefunguje..."></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="block font-medium text-sm mb-1">Fotografie (volitelné)</label>
+                <input type="file" name="Fotografie" accept="image/jpeg,image/png,image/webp" class="w-full border border-slate-300 p-2 rounded-lg text-sm bg-white">
+                <p class="mt-1 text-xs text-gray-500">JPG, PNG nebo WebP, max. 5 MB.</p>
+                @error('Fotografie')
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center gap-3 mt-6">

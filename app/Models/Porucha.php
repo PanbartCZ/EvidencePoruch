@@ -19,6 +19,7 @@ class Porucha extends Model
         'Priorita',
         'Lokace',
         'Popis',
+        'Fotografie',
         'Datum_nahlaseni',
         'IDUzivatel',
         'IDKategorie',
@@ -30,6 +31,12 @@ class Porucha extends Model
         return [
             'Datum_nahlaseni' => 'datetime',
         ];
+    }
+
+    // Veřejná URL fotografie (null, pokud k hlášení žádná není)
+    public function getFotografieUrlAttribute(): ?string
+    {
+        return $this->Fotografie ? asset('storage/' . $this->Fotografie) : null;
     }
 
     public function uzivatel(): BelongsTo
