@@ -8,7 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
  
-<body class="flex min-h-dvh items-center justify-center bg-linear-to-br from-[#4facfe] to-[#00f2fe] p-4 py-8">
+<body class="flex min-h-dvh items-center justify-center bg-linear-to-br from-[#2B4E9D] to-[#3A3C6A] p-4 py-8">
  
 <main class="w-full max-w-xl rounded-3xl bg-white p-8 shadow-2xl sm:p-10">
  
@@ -118,7 +118,7 @@
  
     <a href="{{ route('prihlaseni') }}"
        class="block w-full rounded-xl border border-gray-300 py-3 text-center font-medium text-gray-700 transition hover:border-[#1f2a44] hover:bg-gray-50">
-        Už mám účet
+        Přihlásit se
     </a>
 </main>
  

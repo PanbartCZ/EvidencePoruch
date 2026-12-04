@@ -59,8 +59,8 @@ class PoruchaController extends Controller
             : 'Nové';
 
         $technikId = ($user && $user->isStaff())
-            ? ($validated['IDTechnik'] ?: null)
-            : null;
+    ? (($validated['IDTechnik'] ?? null) ?: null)
+    : null;;
 
         Porucha::create([
             'Status_poruchy'  => $status,

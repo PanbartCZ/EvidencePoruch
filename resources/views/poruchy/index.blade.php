@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hlášení poruch - Přehled</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="[https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css](https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css)">
 </head>
+@vite(['resources/css/app.css', 'resources/js/app.js'])
 <body class="bg-gray-100 p-4 sm:p-8 mobile-has-nav">
     @php
         $u = auth()->user();
@@ -14,6 +16,8 @@
     @endphp
 
     @include('partials.mobile-nav')
+    @include('modal')
+    @include('toast')
 
     <div class="max-w-6xl mx-auto bg-white p-4 sm:p-6 rounded-xl shadow">
         <div class="flex flex-wrap justify-between items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
@@ -32,18 +36,6 @@
                 + Nahlásit poruchu
             </a>
         </div>
-
-        @if(session('success'))
-            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg text-sm mb-4">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        @if(session('error'))
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg text-sm mb-4">
-                {{ session('error') }}
-            </div>
-        @endif
 
         <!-- MOBILNÍ KARTY (< md) -->
         <div class="space-y-3 md:hidden">
@@ -87,13 +79,16 @@
                             <a href="{{ route('poruchy.show', $porucha->IDPorucha) }}" class="text-blue-600 hover:underline">
                                 {{ $isStaff ? 'Detail / Řešit' : 'Detail' }}
                             </a>
-                            @if($isAdmin)
-                                <form action="{{ route('poruchy.destroy', $porucha->IDPorucha) }}" method="POST" class="inline" onsubmit="return confirm('Opravdu smazat tuto poruchu?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:underline cursor-pointer">Smazat</button>
-                                </form>
-                            @endif
+                           @if($isAdmin)
+    <form action="{{ route('poruchy.destroy', $porucha->IDPorucha) }}" method="POST" class="inline"
+          data-confirm="Porucha #{{ $porucha->IDPorucha }} bude trvale smazána. Tuto akci nelze vrátit zpět."
+          data-confirm-title="Smazat poruchu?"
+          data-confirm-button="Smazat">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="text-red-600 hover:underline text-xs cursor-pointer">Smazat</button>
+    </form>
+@endif
                         </div>
                     </div>
                 </div>
@@ -150,13 +145,16 @@
                                 <a href="{{ route('poruchy.show', $porucha->IDPorucha) }}" class="text-blue-600 hover:underline font-medium">
                                     {{ $isStaff ? 'Detail / Řešit' : 'Detail' }}
                                 </a>
-                                @if($isAdmin)
-                                    <form action="{{ route('poruchy.destroy', $porucha->IDPorucha) }}" method="POST" class="inline" onsubmit="return confirm('Opravdu smazat tuto poruchu?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:underline text-xs cursor-pointer">Smazat</button>
-                                    </form>
-                                @endif
+                                 @if($isAdmin)
+    <form action="{{ route('poruchy.destroy', $porucha->IDPorucha) }}" method="POST" class="inline"
+          data-confirm="Porucha #{{ $porucha->IDPorucha }} bude trvale smazána. Tuto akci nelze vrátit zpět."
+          data-confirm-title="Smazat poruchu?"
+          data-confirm-button="Smazat">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="text-red-600 hover:underline text-xs cursor-pointer">Smazat</button>
+    </form>
+@endif
                             </td>
                         </tr>
                     @empty

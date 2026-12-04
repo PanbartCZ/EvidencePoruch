@@ -55,7 +55,10 @@
             </div>
 
             <div class="flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center gap-3 mt-6">
-                <a href="{{ route('poruchy.index') }}" class="text-center py-2 text-sm text-gray-600 hover:underline">Zpět</a>
+               <a href="{{ route('poruchy.index') }}"
+   class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 sm:py-2 text-sm font-medium text-slate-700 shadow-xs transition hover:bg-slate-50 hover:text-slate-900">
+    <span>&larr; Zpět</span>
+</a>
                 <button type="submit" class="bg-blue-600 text-white px-6 py-2.5 sm:py-2 rounded-lg text-sm font-medium hover:bg-blue-700 cursor-pointer">
                     Odeslat hlášení
                 </button>

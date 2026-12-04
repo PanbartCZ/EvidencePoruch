@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail poruchy #{{ $porucha->IDPorucha }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/js/app.js','resources/css/app.css'])
 </head>
 <body class="bg-gray-100 p-4 sm:p-8 mobile-has-nav">
     @php
@@ -14,32 +15,26 @@
     @endphp
 
     @include('partials.mobile-nav')
-
+@include('modal')
+@include('toast')
     <div class="max-w-4xl mx-auto bg-white p-4 sm:p-6 rounded-xl shadow mb-6">
-        <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
-            <a href="{{ route('poruchy.index') }}" class="text-sm text-blue-600 hover:underline">&larr; Zpět na přehled</a>
-            @if($isAdmin)
-                <form action="{{ route('poruchy.destroy', $porucha->IDPorucha) }}" method="POST" onsubmit="return confirm('Opravdu trvale smazat tuto poruchu?')">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="bg-red-600 text-white text-xs sm:text-sm px-3 py-1.5 rounded-lg hover:bg-red-700 cursor-pointer">
-                        Smazat poruchu
-                    </button>
-                </form>
-            @endif
-        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <a href="{{ route('poruchy.index') }}" class="text-sm text-[#2B4E9D] hover:underline">&larr; Zpět na přehled</a>
 
-        @if(session('success'))
-            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg text-sm mb-4">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        @if(session('error'))
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg text-sm mb-4">
-                {{ session('error') }}
-            </div>
-        @endif
+    @if($isAdmin)
+        <form action="{{ route('poruchy.destroy', $porucha->IDPorucha) }}" method="POST"
+              data-confirm="Porucha #{{ $porucha->IDPorucha }} bude trvale smazána. Tuto akci nelze vrátit zpět."
+              data-confirm-title="Smazat poruchu?"
+              data-confirm-button="Smazat">
+            @csrf
+            @method('DELETE')
+            <button type="submit"
+                    class="bg-red-600 text-white text-xs sm:text-sm px-3 py-1.5 rounded-lg hover:bg-red-700 cursor-pointer">
+                Smazat poruchu
+            </button>
+        </form>
+    @endif
+</div>
 
         <h1 class="text-xl sm:text-2xl font-bold mb-4 text-slate-800">Detail poruchy #{{ $porucha->IDPorucha }}</h1>
 

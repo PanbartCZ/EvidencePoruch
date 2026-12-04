@@ -28,7 +28,7 @@
                 {{-- ZNAČKA --}}
                 <div>
                     <div class="mb-3 flex h-10 items-center gap-2.5">
-                        <div class="flex size-10 items-center justify-center rounded-xl bg-[#e8f8f1] text-xl text-[#1a7364]">
+                        <div class="flex size-10 items-center justify-center rounded-xl bg-[#eef2fb] text-xl text-[#2B4E9D]">
                             <i class="bi bi-tools"></i>
                         </div>
                         <span class="text-base font-semibold uppercase tracking-wide text-[#1f7fc4]">Hlášení poruch</span>
@@ -41,7 +41,7 @@
 
                 {{-- VÝVOJÁŘI --}}
                 <div class="border-t border-[#e6ebf3] pt-6 sm:border-0 sm:pt-0">
-                    <p class="mb-3 flex items-center text-xs font-medium uppercase tracking-wider text-[#8791a8] lg:h-10">Vývojáři</p>
+                    <p class="mb-3 flex items-center text-xs font-semibold uppercase tracking-wider text-[#8791a8] lg:h-10">Vývojáři</p>
                     <ul class="flex flex-row flex-wrap gap-x-6 gap-y-3 sm:flex-col sm:gap-2.5">
                         @foreach($vyvojari as $vyvojar)
                             <li class="flex items-center gap-2 text-[#1e2a4a]">
@@ -61,10 +61,10 @@
                 </div>
 
                 {{-- KONTAKT NA SPRÁVCE --}}
-                <div class="self-start rounded-xl border border-[#d5f0e5] bg-[#eefaf6] p-4">
+                <div class="self-start rounded-xl border border-[#d3dcf3] bg-[#eef2fb] p-4">
                     @if($spravce)
                         <div class="mb-3 flex items-center gap-3">
-                            <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#2ba5e8] text-sm font-semibold text-white">
+                            <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#2B4E9D] text-sm font-semibold text-white">
                                 {{ $initials }}
                             </div>
                             <div class="min-w-0">
@@ -73,21 +73,21 @@
                             </div>
                         </div>
 
-                        <ul class="flex flex-col gap-2 text-[13px] text-[#1e2a4a]">
+                        <ul class="flex flex-col gap-2 text-[13px] text-[#191A2E]">
                             <li>
                                 <a href="tel:{{ preg_replace('/\s+/', '', $spravce->phone) }}"
-                                   class="inline-flex items-center gap-2 transition hover:text-[#1a7364]">
-                                    <i class="bi bi-telephone-fill text-[#1a7364]"></i> {{ $spravce->phone }}
+                                   class="inline-flex items-center gap-2 transition hover:text-[#2B4E9D]">
+                                    <i class="bi bi-telephone-fill text-[#2B4E9D]"></i> {{ $spravce->phone }}
                                 </a>
                             </li>
                             <li>
                                 <a href="mailto:{{ $spravce->email }}"
-                                   class="inline-flex items-start gap-2 break-all transition hover:text-[#1a7364]">
-                                    <i class="bi bi-envelope-fill mt-0.5 text-[#1a7364]"></i> {{ $spravce->email }}
+                                   class="inline-flex items-start gap-2 break-all transition hover:text-[#2B4E9D]">
+                                    <i class="bi bi-envelope-fill mt-0.5 text-[#2B4E9D]"></i> {{ $spravce->email }}
                                 </a>
                             </li>
                             <li class="inline-flex items-center gap-2 text-[#5b6784]">
-                                <i class="bi bi-clock text-[#1a7364]"></i> Po–Pá 8:00–16:00
+                                <i class="bi bi-clock text-[#2B4E9D]"></i> Po–Pá 8:00–16:00
                             </li>
                         </ul>
                     @else

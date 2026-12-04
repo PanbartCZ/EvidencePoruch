@@ -44,7 +44,7 @@
                 @error('phone') <span class="form-error">{{ $message }}</span> @enderror
             </div>
 
-            <button type="submit" class="btn-dark mt-2">Uložit změny</button>
+            <button type="submit" class="btn-dark bg-[#33345D] mt-2">Uložit změny</button>
         </form>
 
         {{-- ZMĚNA HESLA --}}
@@ -91,7 +91,7 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn-dark mt-2">Změnit heslo</button>
+            <button type="submit" class="btn-dark bg-[#33345D] mt-2">Změnit heslo</button>
         </form>
     </div>
 
