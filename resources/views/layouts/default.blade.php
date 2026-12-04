@@ -44,6 +44,12 @@
         <div class="animate-toast-progress absolute bottom-0 left-0 h-[3px] w-full origin-left opacity-30 {{ $t['bar'] }}"></div>
     </div>
 @endif
+@php
+    $navBase     = 'flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition';
+    $navActive   = 'bg-white text-[#2B4E9D] font-semibold';
+    $navInactive = 'text-white/85 hover:bg-white/15 hover:text-white';
+    $nav = fn (bool $active) => $navBase . ' ' . ($active ? $navActive : $navInactive);
+@endphp
 
 {{-- ===== POTVRZOVACÍ OKNO ===== --}}
 <div id="confirm-modal" hidden
@@ -73,73 +79,72 @@
 <div class="flex min-h-dvh md:h-screen md:overflow-hidden">
 
     {{-- 1. LEVÝ PANEL (SEM PATŘÍ TVŮJ ASIDE / @include('partials.sidebar')) --}}
-    <aside class="hidden md:flex w-64 bg-emerald-50/60 border-r border-emerald-100 flex-col justify-between p-4 shrink-0">
-        <div>
-            <div class="flex items-center gap-2 h-10 mb-6 text-sky-700 font-bold text-lg">
-                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                </svg>
-                <span>HLÁŠENÍ PORUCH</span>
-            </div>
+    <aside class="hidden md:flex w-64 bg-[#2B4E9D] flex-col justify-between p-4 shrink-0">
+    <div>
+        <div class="flex items-center gap-2 mb-8 text-white font-bold text-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <span>HLÁŠENÍ PORUCH</span>
+        </div>
 
-            <nav class="space-y-1">
-                <a href="{{ route('home') }}" class="flex items-center gap-3 px-3 py-2 bg-emerald-100/60 rounded-lg text-slate-800 font-semibold text-sm">
-                    <span>Přehled</span>
-                </a>
-                @if(request()->routeIs('home'))
-    <button onclick="openCreateModal()" class="w-full text-left flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-emerald-100/40 rounded-lg text-sm cursor-pointer">
+        <nav class="space-y-1">
+            <a href="{{ route('home') }}" class="{{ $nav(request()->routeIs('home')) }}">
+                <span>Přehled</span>
+            </a>
+           @if(request()->routeIs('home'))
+    <button type="button" onclick="openCreateModal()" class="{{ $nav(false) }} w-full text-left cursor-pointer">
         <span>Nahlásit Poruchu</span>
     </button>
 @else
-    <a href="{{ route('home', ['nahlasit' => 1]) }}" class="w-full text-left flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-emerald-100/40 rounded-lg text-sm">
+    <a href="{{ route('home', ['nahlasit' => 1]) }}" class="{{ $nav(false) }}">
         <span>Nahlásit Poruchu</span>
     </a>
 @endif
-                <a href="{{ route('poruchy.index') }}" class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-emerald-100/40 rounded-lg text-sm">
-                    <span>Detailní Poruchy</span>
+            <a href="{{ route('poruchy.index') }}" class="{{ $nav(request()->routeIs('poruchy.*')) }}">
+                <span>Detailní Poruchy</span>
+            </a>
+            <hr class="my-2 border-white/20">
+            <a href="{{ route('profile') }}" class="{{ $nav(request()->routeIs('profile*')) }}">
+                <span>Můj profil</span>
+            </a>
+            <a href="{{ route('contact') }}" class="{{ $nav(request()->routeIs('contact*')) }}">
+                <span>Kontakty</span>
+            </a>
+            @if($isAdmin)
+                <a href="{{ route('sprava-uzivatelu') }}" class="{{ $nav(request()->routeIs('sprava-uzivatelu*')) }}">
+                    <span>Správa uživatelů</span>
                 </a>
-                <hr class="my-2 border-emerald-100">
-                <a href="{{ route('profile') }}" class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-emerald-100/40 rounded-lg text-sm">
-                    <span>Můj profil</span>
-                </a>
-                <a href="{{ route('contact') }}" class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-emerald-100/40 rounded-lg text-sm">
-                    <span>Kontakty</span>
-                </a>
-                @if($isAdmin)
-                    <a href="{{ route('sprava-uzivatelu') }}" class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-emerald-100/40 rounded-lg text-sm font-medium">
-                        <span>Správa uživatelů</span>
-                    </a>
-                @endif
-            </nav>
-        </div>
-
-        <div class="space-y-3 border-t border-emerald-100 pt-3">
-            @if($u)
-                <div class="text-xs text-slate-500">
-                    Přihlášen jako:
-                    <span class="ml-1 inline-block px-2 py-0.5 rounded-full font-semibold {{ $roleBadgeClass }}">
-                        {{ $u->role_label }}
-                    </span>
-                </div>
             @endif
-            <form method="POST" action="{{ route('odhlaseni') }}">
-                @csrf
-                <button type="submit"
-        class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-red-200 bg-white text-red-600 text-sm font-semibold shadow-sm transition hover:bg-red-50 hover:border-red-300 hover:text-red-700 cursor-pointer">
-    <i class="bi bi-box-arrow-right text-base"></i>
-    <span>Odhlásit</span>
-</button>
-            </form>
-        </div>
-    </aside>
+        </nav>
+    </div>
 
-    {{-- 2. PRAVÁ ČÁST (MODRÝ TOPBAR + HLAVNÍ OBSAH + PATIČKA) --}}
-    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        <header>
-            @include('topbar')
-            @yield('header')
-        </header>
+    <div class="space-y-3 border-t border-white/20 pt-3">
+        @if($u)
+            <div class="text-xs text-white/80">
+                Přihlášen jako:
+                <span class="ml-1 inline-block px-2 py-0.5 rounded-full font-semibold bg-white text-[#2B4E9D]">
+                    {{ $u->role_label }}
+                </span>
+            </div>
+        @endif
+        <form method="POST" action="{{ route('odhlaseni') }}">
+            @csrf
+            <button type="submit"
+                    class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#DA1B21] text-white text-sm font-semibold transition hover:bg-[#b81519] cursor-pointer">
+                <i class="bi bi-box-arrow-right text-base"></i>
+                <span>Odhlásit</span>
+            </button>
+        </form>
+    </div>
+</aside>
+    <div class="flex-1 flex flex-col min-w-0 md:overflow-hidden">
 
+    <header class="shrink-0">
+        @include('topbar')
+        @yield('header')
+    </header>
+
+    {{-- Scrollovací oblast: jen obsah + patička --}}
+    <div class="flex-1 flex flex-col md:overflow-y-auto">
         <main class="flex-1">
             @yield('maincontent')
         </main>

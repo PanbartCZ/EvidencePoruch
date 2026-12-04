@@ -18,10 +18,8 @@
 
         {{-- BAREVNÝ PROUŽEK (barvy stavů z přehledu) --}}
         <div class="flex h-1 w-full">
-            <div class="flex-1 bg-[#2ba5e8]"></div>
-            <div class="flex-1 bg-[#ef4444]"></div>
-            <div class="flex-1 bg-[#f59e0b]"></div>
-            <div class="flex-1 bg-[#22b573]"></div>
+            <div class="flex-1 bg-[#DA1B21]"></div>
+            
         </div>
 
         <div class="mx-auto max-w-7xl px-6 pb-5 pt-6">
