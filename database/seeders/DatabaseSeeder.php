@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\KategoriePoruchy;
+use App\Models\Lokace;
 use App\Models\Porucha;
 use App\Models\Reseni;
 use App\Models\User;
@@ -67,12 +68,19 @@ class DatabaseSeeder extends Seeder
             $kategorieMap[$kat['Nazev']] = $record->IDKategorie;
         }
 
+        // Budovy, části, patra a místnosti (musí být před poruchami)
+        $this->call(LokaceSeeder::class);
+
         // Výchozí poruchy (jednotná tabulka pro Dashboard i Detailní přehled)
         if (Porucha::count() === 0) {
+            $misto364    = $this->najdiMisto(['OA', 'Hlavní budova', '3. patro', '364']);
+            $mistoChodba = $this->najdiMisto(['OA', 'Hlavní budova', '3. patro']);
+
             Porucha::create([
                 'Status_poruchy'  => 'Nové',
                 'Priorita'        => 'Vysoká',
-                'Lokace'          => '364',
+                'Lokace'          => $misto364->plnaCesta(),
+                'IDLokace'        => $misto364->IDLokace,
                 'Popis'           => 'Nefunguje projektor ani HDMI připojení na katedře.',
                 'Datum_nahlaseni' => '2026-11-18 08:15:00',
                 'IDUzivatel'      => $uzivatel->id,
@@ -83,7 +91,8 @@ class DatabaseSeeder extends Seeder
             $p2 = Porucha::create([
                 'Status_poruchy'  => 'V řešení',
                 'Priorita'        => 'Střední',
-                'Lokace'          => 'Chodba 3. patro',
+                'Lokace'          => $mistoChodba->plnaCesta(),
+                'IDLokace'        => $mistoChodba->IDLokace,
                 'Popis'           => 'Blikající zářivka u schodiště.',
                 'Datum_nahlaseni' => '2026-11-19 10:30:00',
                 'IDUzivatel'      => $uzivatel->id,
@@ -101,7 +110,8 @@ class DatabaseSeeder extends Seeder
             $p3 = Porucha::create([
                 'Status_poruchy'  => 'Vyřešeno',
                 'Priorita'        => 'Nízká',
-                'Lokace'          => '364',
+                'Lokace'          => $misto364->plnaCesta(),
+                'IDLokace'        => $misto364->IDLokace,
                 'Popis'           => 'Uvolněná deska u druhé lavice v prostřední řadě.',
                 'Datum_nahlaseni' => '2026-11-15 11:20:00',
                 'IDUzivatel'      => $admin->id,
@@ -116,5 +126,17 @@ class DatabaseSeeder extends Seeder
                 'Popis_reseni'    => 'Šrouby dotaženy a doplněny podložky, lavice je stabilní.',
             ]);
         }
+    }
+
+    // Najde místo podle názvů od budovy dolů, např. ['OA', 'Pavilon', '3. patro', 'P344']
+    private function najdiMisto(array $cesta): Lokace
+    {
+        $misto = null;
+        foreach ($cesta as $nazev) {
+            $misto = Lokace::where('IDRodic', $misto?->IDLokace)
+                ->where('Nazev', $nazev)
+                ->firstOrFail();
+        }
+        return $misto;
     }
 }

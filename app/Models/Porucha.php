@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\Lokace;
 
 class Porucha extends Model
 {
@@ -15,17 +16,19 @@ class Porucha extends Model
     protected $primaryKey = 'IDPorucha';
 
     protected $fillable = [
-        'Status_poruchy',
-        'Priorita',
-        'Lokace',
-        'Popis',
-        'Fotografie',
-        'Datum_nahlaseni',
-        'IDUzivatel',
-        'IDKategorie',
-        'IDTechnik',
-    ];
-
+    'Status_poruchy',
+    'Priorita',
+    'Lokace',
+    'Lokace_text',
+    'IDLokace',       
+    'Popis',
+    'Fotografie',
+    'Datum_nahlaseni',
+    'IDUzivatel',
+    'IDKategorie',
+    'IDTechnik',
+];
+protected $appends = ['lokace_cesta'];
     protected function casts(): array
     {
         return [
@@ -38,6 +41,18 @@ class Porucha extends Model
     {
         return $this->Fotografie ? asset('storage/' . $this->Fotografie) : null;
     }
+    public function getLokaceCestaAttribute(): array
+{
+    $cesta = [];
+    $misto = $this->IDLokace ? Lokace::find($this->IDLokace) : null;
+
+    while ($misto) {
+        array_unshift($cesta, $misto->IDLokace);
+        $misto = $misto->IDRodic ? Lokace::find($misto->IDRodic) : null;
+    }
+
+    return $cesta;
+}
 
     public function uzivatel(): BelongsTo
     {
@@ -58,4 +73,8 @@ class Porucha extends Model
     {
         return $this->hasMany(Reseni::class, 'IDPorucha', 'IDPorucha');
     }
+    public function lokace()
+{
+    return $this->belongsTo(Lokace::class, 'IDLokace', 'IDLokace');
+}
 }

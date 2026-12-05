@@ -12,6 +12,14 @@
     @keyframes toast-progress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
     .animate-toast-in { animation: toast-in .3s ease-out; }
     .animate-toast-progress { animation: toast-progress 5s linear forwards; }
+    .modal-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+.modal-scroll::-webkit-scrollbar { width: 8px; }
+.modal-scroll::-webkit-scrollbar-track { background: transparent; margin: 12px 0; }
+.modal-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+.modal-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 </style>
 </head>
 <body class="bg-slate-100 font-sans text-slate-800 antialiased mobile-has-nav">
@@ -216,9 +224,16 @@
                                             <span class="text-xs font-bold text-slate-400">#{{ $porucha->IDPorucha }}</span>
                                             <span class="mx-1 text-slate-300">•</span>
                                             <span class="text-xs text-slate-500">{{ $porucha->Datum_nahlaseni ? $porucha->Datum_nahlaseni->format('d.m.Y') : '-' }}</span>
+                                            @php
+                                                $cestaM = explode(' › ', $porucha->Lokace);
+                                                $mistnostM = array_pop($cestaM);
+                                            @endphp
                                             <h3 class="mt-0.5 text-sm font-bold text-slate-800">
-                                                {{ $porucha->Lokace }} — {{ $porucha->kategorie->Nazev ?? 'Nespecifikováno' }}
+                                                {{ $mistnostM }} — {{ $porucha->kategorie->Nazev ?? 'Nespecifikováno' }}
                                             </h3>
+                                            @if(count($cestaM))
+                                                <div class="text-xs text-slate-400">{{ implode(' › ', $cestaM) }}</div>
+                                            @endif
                                         </div>
                                         <span class="shrink-0 px-2.5 py-1 text-xs font-semibold rounded-full
                                             {{ $porucha->Status_poruchy === 'Nové' ? 'bg-red-100 text-red-700' : '' }}
@@ -249,15 +264,15 @@
                                                     Upravit
                                                 </button>
                                                 @if($isAdmin)
-    <form action="{{ route('poruchy.destroy', $porucha->IDPorucha) }}" method="POST" class="inline"
-          data-confirm="Porucha #{{ $porucha->IDPorucha }} bude trvale smazána. Tuto akci nelze vrátit zpět."
-          data-confirm-title="Smazat poruchu?"
-          data-confirm-button="Smazat">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="text-red-600 hover:underline text-xs cursor-pointer">Smazat</button>
-    </form>
-@endif
+                                                    <form action="{{ route('poruchy.destroy', $porucha->IDPorucha) }}" method="POST" class="inline"
+                                                          data-confirm="Porucha #{{ $porucha->IDPorucha }} bude trvale smazána. Tuto akci nelze vrátit zpět."
+                                                          data-confirm-title="Smazat poruchu?"
+                                                          data-confirm-button="Smazat">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="text-red-600 hover:underline text-xs cursor-pointer">Smazat</button>
+                                                    </form>
+                                                @endif
                                             @endif
                                         </div>
                                     </div>
@@ -274,7 +289,7 @@
                                     <tr>
                                         <th class="p-3">ID</th>
                                         <th class="p-3">Datum</th>
-                                        <th class="p-3">Budova / Místnost</th>
+                                        <th class="p-3 min-w-[14rem]">Budova / Místnost</th>
                                         <th class="p-3">Kategorie</th>
                                         <th class="p-3">Priorita</th>
                                         <th class="p-3">Stav</th>
@@ -286,7 +301,16 @@
                                     <tr class="hover:bg-slate-50">
                                         <td class="p-3 font-medium text-slate-800">#{{ $porucha->IDPorucha }}</td>
                                         <td class="p-3 whitespace-nowrap">{{ $porucha->Datum_nahlaseni ? $porucha->Datum_nahlaseni->format('d.m.Y') : '-' }}</td>
-                                        <td class="p-3 font-medium text-slate-800">{{ $porucha->Lokace }}</td>
+                                        <td class="p-3 min-w-[14rem]">
+                                            @php
+                                                $cesta = explode(' › ', $porucha->Lokace);
+                                                $mistnost = array_pop($cesta);
+                                            @endphp
+                                            <div class="font-medium text-slate-800">{{ $mistnost }}</div>
+                                            @if(count($cesta))
+                                                <div class="text-xs text-slate-400">{{ implode(' › ', $cesta) }}</div>
+                                            @endif
+                                        </td>
                                         <td class="p-3">
                                             <div>{{ $porucha->kategorie->Nazev ?? 'Nespecifikováno' }}</div>
                                             @if($porucha->Popis)
@@ -315,16 +339,16 @@
                                             </a>
                                             @if($isStaff)
                                                 <button type="button" onclick="openEditModalById({{ $porucha->IDPorucha }})" class="text-teal-600 hover:underline cursor-pointer">Upravit</button>
-                                               @if($isAdmin)
-    <form action="{{ route('poruchy.destroy', $porucha->IDPorucha) }}" method="POST" class="inline"
-          data-confirm="Porucha #{{ $porucha->IDPorucha }} bude trvale smazána. Tuto akci nelze vrátit zpět."
-          data-confirm-title="Smazat poruchu?"
-          data-confirm-button="Smazat">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="text-red-600 hover:underline text-xs cursor-pointer">Smazat</button>
-    </form>
-@endif
+                                                @if($isAdmin)
+                                                    <form action="{{ route('poruchy.destroy', $porucha->IDPorucha) }}" method="POST" class="inline"
+                                                          data-confirm="Porucha #{{ $porucha->IDPorucha }} bude trvale smazána. Tuto akci nelze vrátit zpět."
+                                                          data-confirm-title="Smazat poruchu?"
+                                                          data-confirm-button="Smazat">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="text-red-600 hover:underline text-xs cursor-pointer">Smazat</button>
+                                                    </form>
+                                                @endif
                                             @endif
                                         </td>
                                     </tr>
@@ -357,15 +381,13 @@
 
     <!-- MODAL - NOVÉ HLÁŠENÍ -->
     <div id="createModal" class="fixed inset-0 bg-black/40 hidden flex items-end sm:items-center justify-center p-3 sm:p-4 z-[950]">
-        <div class="bg-white rounded-2xl sm:rounded-xl shadow-lg w-full max-w-md max-h-[88dvh] overflow-y-auto p-5 sm:p-6">
+    <div class="bg-white rounded-2xl sm:rounded-xl shadow-lg w-full max-w-md overflow-hidden">
+        <div class="modal-scroll max-h-[88dvh] overflow-y-auto p-5 sm:p-6">
             <h3 class="text-lg font-bold mb-4">Nové Hlášení Poruchy</h3>
             <form action="{{ route('poruchy.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                 @csrf
                 <input type="hidden" name="redirect_to" value="home">
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1 ">Budova / Místnost</label>
-                    <input type="text" name="Lokace" required placeholder="např. A/305 nebo 364" class="w-full border border-slate-300 p-2.5 sm:p-2 rounded-lg text-sm">
-                </div>
+                <x-vyber-lokace id="lokacePickerCreate" :povinne="true" />
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Kategorie</label>
@@ -429,20 +451,18 @@
             </form>
         </div>
     </div>
-
+</div>
     @if($isStaff)
     <!-- MODAL - RYCHLÁ EDITACE PORUCHY (jen technik a správce) -->
     <div id="editModal" class="fixed inset-0 bg-black/40 hidden flex items-end sm:items-center justify-center p-3 sm:p-4 z-[950]">
-        <div class="bg-white rounded-2xl sm:rounded-xl shadow-lg w-full max-w-md max-h-[88dvh] overflow-y-auto p-5 sm:p-6">
+    <div class="bg-white rounded-2xl sm:rounded-xl shadow-lg w-full max-w-md overflow-hidden">
+        <div class="modal-scroll max-h-[88dvh] overflow-y-auto p-5 sm:p-6">
             <h3 class="text-lg font-bold mb-4">Upravit Poruchu</h3>
             <form action="" id="editForm" method="POST" class="space-y-4">
-    @csrf
-    @method('PUT')
-    <input type="hidden" name="redirect_to" value="home">
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Budova / Místnost</label>
-                    <input type="text" id="edit_lokace" name="Lokace" required class="w-full border border-slate-300 p-2.5 sm:p-2 rounded-lg text-sm">
-                </div>
+                @csrf
+                @method('PUT')
+                <input type="hidden" name="redirect_to" value="home">
+                <x-vyber-lokace id="lokacePickerEdit" />
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Kategorie</label>
@@ -492,6 +512,7 @@
             </form>
         </div>
     </div>
+    </div>
     @endif
 
     <script>
@@ -528,8 +549,8 @@
             const p = poruchyData[id];
             if (!p) return;
             document.getElementById('editForm').action =
-    "{{ route('poruchy.update', ['porucha' => '__ID__']) }}".replace('__ID__', p.IDPorucha);
-            document.getElementById('edit_lokace').value = p.Lokace || '';
+                "{{ route('poruchy.update', ['porucha' => '__ID__']) }}".replace('__ID__', p.IDPorucha);
+            document.getElementById('lokacePickerEdit').nastav(p.lokace_cesta || [], p.Lokace_text || '');
             document.getElementById('edit_kategorie').value = p.IDKategorie || '';
             document.getElementById('edit_priorita').value = p.Priorita || 'Střední';
             document.getElementById('edit_status').value = p.Status_poruchy || 'Nové';

@@ -26,8 +26,10 @@
             </div>
 
             <div class="mb-4">
-                <label class="block font-medium text-sm mb-1">Lokace / Místnost</label>
-                <input type="text" name="Lokace" class="w-full border border-slate-300 p-2.5 sm:p-2 rounded-lg text-sm" placeholder="např. Kancelář 204 nebo 364" required>
+                <x-vyber-lokace id="lokacePickerCreatePage" :povinne="true" />
+                @error('IDLokace')
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="mb-4">

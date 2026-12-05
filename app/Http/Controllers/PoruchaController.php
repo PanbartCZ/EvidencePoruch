@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\KategoriePoruchy;
+use App\Models\Lokace;
 use App\Models\Porucha;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -36,7 +37,8 @@ class PoruchaController extends Controller
 
         $validated = $request->validate([
             'Priorita'       => 'required|string|in:Nízká,Střední,Vysoká,Kritická',
-            'Lokace'         => 'required|string|max:255',
+            'IDLokace'       => 'required|exists:lokace,IDLokace',
+            'Lokace_text'    => 'nullable|string|max:255',
             'Popis'          => 'nullable|string|max:2000',
             'IDKategorie'    => 'required|exists:kategorie_poruch,IDKategorie',
             'Status_poruchy' => 'nullable|string|in:Nové,V řešení,Vyřešeno',
@@ -59,13 +61,24 @@ class PoruchaController extends Controller
             : 'Nové';
 
         $technikId = ($user && $user->isStaff())
-    ? (($validated['IDTechnik'] ?? null) ?: null)
-    : null;;
+            ? (($validated['IDTechnik'] ?? null) ?: null)
+            : null;
+
+        $misto = Lokace::findOrFail($validated['IDLokace']);
+
+        // Vlastní upřesnění místa ("Jiné") se přidá na konec cesty
+        $text = trim($validated['Lokace_text'] ?? '');
+        $lokace = $misto->plnaCesta();
+        if ($text !== '') {
+            $lokace .= ' › ' . $text;
+        }
 
         Porucha::create([
             'Status_poruchy'  => $status,
             'Priorita'        => $validated['Priorita'],
-            'Lokace'          => $validated['Lokace'],
+            'Lokace'          => $lokace,
+            'Lokace_text'     => $text !== '' ? $text : null,
+            'IDLokace'        => $misto->IDLokace,
             'Popis'           => $validated['Popis'] ?? null,
             'Fotografie'      => $fotografie,
             'Datum_nahlaseni' => now(),
@@ -103,7 +116,8 @@ class PoruchaController extends Controller
         $validated = $request->validate([
             'Status_poruchy' => 'required|string|in:Nové,V řešení,Vyřešeno',
             'Priorita'       => 'required|string|in:Nízká,Střední,Vysoká,Kritická',
-            'Lokace'         => 'sometimes|required|string|max:255',
+            'IDLokace'       => 'nullable|exists:lokace,IDLokace',
+            'Lokace_text'    => 'nullable|string|max:255',
             'Popis'          => 'nullable|string|max:2000',
             'IDKategorie'    => 'sometimes|required|exists:kategorie_poruch,IDKategorie',
             'IDTechnik'      => 'nullable|exists:users,id',
@@ -115,9 +129,21 @@ class PoruchaController extends Controller
             'IDTechnik'      => $validated['IDTechnik'] ?: null,
         ];
 
-        if (array_key_exists('Lokace', $validated)) {
-            $updateData['Lokace'] = $validated['Lokace'];
+        // Místo se mění jen tehdy, když bylo v pickeru něco vybráno
+        if (!empty($validated['IDLokace'])) {
+            $misto = Lokace::findOrFail($validated['IDLokace']);
+
+            $text = trim($validated['Lokace_text'] ?? '');
+            $lokace = $misto->plnaCesta();
+            if ($text !== '') {
+                $lokace .= ' › ' . $text;
+            }
+
+            $updateData['IDLokace']    = $misto->IDLokace;
+            $updateData['Lokace']      = $lokace;
+            $updateData['Lokace_text'] = $text !== '' ? $text : null;
         }
+
         if (array_key_exists('Popis', $validated)) {
             $updateData['Popis'] = $validated['Popis'];
         }

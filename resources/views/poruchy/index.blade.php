@@ -104,7 +104,7 @@
                     <tr class="border-b bg-gray-50">
                         <th class="p-3">ID</th>
                         <th class="p-3">Kategorie / Popis</th>
-                        <th class="p-3">Lokace</th>
+                        <th class="p-3 min-w-[14rem]">Lokace</th>
                         <th class="p-3">Priorita</th>
                         <th class="p-3">Status</th>
                         <th class="p-3">Oznamovatel</th>
@@ -123,7 +123,16 @@
                                     <div class="text-xs text-gray-500 max-w-xs truncate" title="{{ $porucha->Popis }}">{{ $porucha->Popis }}</div>
                                 @endif
                             </td>
-                            <td class="p-3">{{ $porucha->Lokace }}</td>
+                            <td class="p-3 min-w-[14rem]">
+    @php
+        $cesta = explode(' › ', $porucha->Lokace);
+        $mistnost = array_pop($cesta);
+    @endphp
+    <div class="font-medium text-gray-900">{{ $mistnost }}</div>
+    @if(count($cesta))
+        <div class="text-xs text-gray-500">{{ implode(' › ', $cesta) }}</div>
+    @endif
+</td>
                             <td class="p-3">
                                 <span class="px-2 py-1 text-xs rounded font-semibold
                                     {{ in_array($porucha->Priorita, ['Vysoká', 'Kritická']) ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-800' }}">

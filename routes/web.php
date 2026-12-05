@@ -6,6 +6,7 @@ use App\Http\Controllers\PoruchaController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReseniController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\LokaceController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -32,6 +33,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/poruchy', [PoruchaController::class, 'store'])->name('poruchy.store');
     Route::get('/poruchy/{porucha}', [PoruchaController::class, 'show'])->name('poruchy.show');
 
+    Route::get('/lokace/deti/{id?}', [LokaceController::class, 'deti'])->name('lokace.deti');
+
     // Profil uživatele
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -40,13 +43,10 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/odhlaseni', [UserController::class, 'logout'])->name('odhlaseni');
 
-    Route::get('/zkouska', fn () => view('zkouska'))->name('zkouska');
-
     // Pouze Technik a Správce (úpravy poruch, změna stavů, přidávání řešení)
     Route::middleware('role:spravce,technik')->group(function () {
         Route::put('/poruchy/{porucha}', [PoruchaController::class, 'update'])->name('poruchy.update');
         Route::post('/poruchy/{porucha}/reseni', [ReseniController::class, 'store'])->name('reseni.store');
-        Route::get('/technik', fn () => view('technik.zkouska'))->name('technik.zkouska');
     });
 
     // Pouze Správce / Admin (mazání poruch a správa uživatelů)
