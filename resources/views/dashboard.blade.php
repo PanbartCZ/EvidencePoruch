@@ -177,31 +177,35 @@
 
                         <!-- FILTROVACÍ FORMULÁŘ -->
                         <form method="GET" action="{{ route('home') }}" class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 mb-5 p-3 bg-slate-50 rounded-lg text-sm border border-slate-200">
-                            <span class="font-semibold text-slate-600">Filtr:</span>
+    <span class="font-semibold text-slate-600">Filtr:</span>
 
-                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Hledat ID / Místnost / Popis..." class="w-full sm:w-auto sm:flex-1 sm:min-w-[180px] px-3 py-2 sm:py-1.5 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500">
+    <input type="text" name="search" value="{{ request('search') }}" placeholder="Hledat ID / Místnost / Popis..." class="w-full sm:w-auto sm:flex-1 sm:min-w-[180px] px-3 py-2 sm:py-1.5 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500">
 
-                            <div class="grid grid-cols-2 sm:flex gap-2">
-                                <select name="lokace" class="w-full sm:w-auto px-2.5 py-2 sm:py-1.5 bg-white border border-slate-300 rounded-md">
-                                    <option value="">Všechny Lokace</option>
-                                    @foreach($lokaceList as $lok)
-                                        <option value="{{ $lok }}" {{ request('lokace', request('mistnost')) == $lok ? 'selected' : '' }}>{{ $lok }}</option>
-                                    @endforeach
-                                </select>
+    {{-- druhý řádek: selecty + tlačítka vedle sebe --}}
+    <div class="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 sm:w-full">
 
-                                <select name="status" class="w-full sm:w-auto px-2.5 py-2 sm:py-1.5 bg-white border border-slate-300 rounded-md">
-                                    <option value="">Všechny Stavy</option>
-                                    <option value="Nové" {{ request('status') == 'Nové' ? 'selected' : '' }}>Nové</option>
-                                    <option value="V řešení" {{ request('status') == 'V řešení' ? 'selected' : '' }}>V řešení</option>
-                                    <option value="Vyřešeno" {{ request('status') == 'Vyřešeno' ? 'selected' : '' }}>Vyřešeno</option>
-                                </select>
-                            </div>
+        <div class="grid grid-cols-2 sm:flex gap-2 min-w-0">
+            <select name="lokace" class="w-full sm:w-auto sm:max-w-[16rem] min-w-0 px-2.5 py-2 sm:py-1.5 bg-white border border-slate-300 rounded-md truncate">
+                <option value="">Všechny Lokace</option>
+                @foreach($lokaceList as $lok)
+                    <option value="{{ $lok }}" {{ request('lokace', request('mistnost')) == $lok ? 'selected' : '' }}>{{ $lok }}</option>
+                @endforeach
+            </select>
 
-                            <div class="flex items-center gap-3">
-                                <button type="submit" class="flex-1 sm:flex-none bg-[#2B4E9D] text-white px-4 py-2 sm:py-1.5 rounded-md hover:bg-[#1a3a7a] font-medium cursor-pointer">Filtrovat</button>
-                                <a href="{{ route('home') }}" class="text-slate-500 hover:text-slate-800 text-xs underline whitespace-nowrap">Vynulovat</a>
-                            </div>
-                        </form>
+            <select name="status" class="w-full sm:w-auto px-2.5 py-2 sm:py-1.5 bg-white border border-slate-300 rounded-md">
+                <option value="">Všechny Stavy</option>
+                <option value="Nové" {{ request('status') == 'Nové' ? 'selected' : '' }}>Nové</option>
+                <option value="V řešení" {{ request('status') == 'V řešení' ? 'selected' : '' }}>V řešení</option>
+                <option value="Vyřešeno" {{ request('status') == 'Vyřešeno' ? 'selected' : '' }}>Vyřešeno</option>
+            </select>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+            <button type="submit" class="flex-1 sm:flex-none bg-[#2B4E9D] text-white px-4 py-2 sm:py-1.5 rounded-md hover:bg-[#1a3a7a] font-medium cursor-pointer">Filtrovat</button>
+            <a href="{{ route('home') }}" class="text-slate-500 hover:text-slate-800 text-xs underline whitespace-nowrap">Vynulovat</a>
+        </div>
+    </div>
+</form>
 
                         <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
                             <h2 class="text-base sm:text-lg font-bold text-slate-800">Poslední Hlášení</h2>
