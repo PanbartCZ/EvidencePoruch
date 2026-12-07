@@ -416,11 +416,7 @@
                     <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Popis závady</label>
                     <textarea name="Popis" rows="3" placeholder="Stručně popište problém..." class="w-full border border-slate-300 p-2.5 sm:p-2 rounded-lg text-sm"></textarea>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Fotografie (volitelné)</label>
-                    <input type="file" name="Fotografie" accept="image/jpeg,image/png,image/webp" class="w-full border border-slate-300 p-2 rounded-lg text-sm bg-white file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:bg-slate-100 file:text-slate-700 file:text-xs">
-                    <p class="mt-1 text-xs text-slate-400">JPG, PNG nebo WebP, max. 5 MB.</p>
-                </div>
+                <x-nahrani-fotografii id="fotoUploadCreate" />
 
                 @if($isStaff)
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">

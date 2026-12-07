@@ -95,12 +95,16 @@
                     <p class="mt-1 text-gray-800 whitespace-pre-line">{{ $porucha->Popis }}</p>
                 </div>
             @endif
-            @if($porucha->fotografie_url)
+            @if($porucha->fotografie->isNotEmpty())
                 <div class="sm:col-span-2 pt-2 border-t border-gray-200">
-                    <strong>Fotografie:</strong>
-                    <a href="{{ $porucha->fotografie_url }}" target="_blank" rel="noopener" class="block mt-2">
-                        <img src="{{ $porucha->fotografie_url }}" alt="Fotografie poruchy #{{ $porucha->IDPorucha }}" class="max-h-96 w-auto max-w-full rounded-lg border border-gray-200">
-                    </a>
+                    <strong>Fotografie ({{ $porucha->fotografie->count() }}):</strong>
+                    <div class="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        @foreach($porucha->fotografie as $foto)
+                            <a href="{{ $foto->url }}" target="_blank" rel="noopener" class="block">
+                                <img src="{{ $foto->url }}" alt="Fotografie {{ $loop->iteration }} poruchy #{{ $porucha->IDPorucha }}" class="w-full h-40 object-cover rounded-lg border border-gray-200">
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
             @endif
         </div>

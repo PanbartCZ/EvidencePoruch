@@ -22,7 +22,6 @@ class Porucha extends Model
     'Lokace_text',
     'IDLokace',       
     'Popis',
-    'Fotografie',
     'Datum_nahlaseni',
     'IDUzivatel',
     'IDKategorie',
@@ -36,11 +35,6 @@ protected $appends = ['lokace_cesta'];
         ];
     }
 
-    // Veřejná URL fotografie (null, pokud k hlášení žádná není)
-    public function getFotografieUrlAttribute(): ?string
-    {
-        return $this->Fotografie ? asset('storage/' . $this->Fotografie) : null;
-    }
     public function getLokaceCestaAttribute(): array
 {
     $cesta = [];
@@ -72,6 +66,11 @@ protected $appends = ['lokace_cesta'];
     public function reseni(): HasMany
     {
         return $this->hasMany(Reseni::class, 'IDPorucha', 'IDPorucha');
+    }
+
+    public function fotografie(): HasMany
+    {
+        return $this->hasMany(FotografiePoruchy::class, 'IDPorucha', 'IDPorucha')->orderBy('IDFotografie');
     }
     public function lokace()
 {

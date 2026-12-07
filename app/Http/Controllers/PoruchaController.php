@@ -43,17 +43,16 @@ class PoruchaController extends Controller
             'IDKategorie'    => 'required|exists:kategorie_poruch,IDKategorie',
             'Status_poruchy' => 'nullable|string|in:Nové,V řešení,Vyřešeno',
             'IDTechnik'      => 'nullable|exists:users,id',
-            'Fotografie'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
+            'Fotografie'     => 'nullable|array|max:5',
+            'Fotografie.*'   => 'image|mimes:jpg,jpeg,png,webp|max:10240',
         ], [
-            'Fotografie.uploaded' => 'Fotografii se nepodařilo nahrát (soubor je pravděpodobně příliš velký).',
-            'Fotografie.image'    => 'Příloha musí být obrázek.',
-            'Fotografie.mimes'    => 'Fotografie musí být ve formátu JPG, PNG nebo WebP.',
-            'Fotografie.max'      => 'Fotografie může mít maximálně 5 MB.',
+            'Fotografie.array'      => 'Fotografie se nepodařilo zpracovat.',
+            'Fotografie.max'        => 'Maximální počet fotografií u jednoho hlášení je 5.',
+            'Fotografie.*.uploaded' => 'Fotografii se nepodařilo nahrát (soubor je pravděpodobně příliš velký).',
+            'Fotografie.*.image'    => 'Příloha musí být obrázek.',
+            'Fotografie.*.mimes'    => 'Fotografie musí být ve formátu JPG, PNG nebo WebP.',
+            'Fotografie.*.max'      => 'Každá fotografie může mít maximálně 10 MB.',
         ]);
-
-        $fotografie = $request->hasFile('Fotografie')
-            ? $request->file('Fotografie')->store('poruchy', 'public')
-            : null;
 
         // Běžný uživatel může vložit poruchu VŽDY jen jako "Nové" bez přiřazeného technika
         $status = ($user && $user->isStaff())
@@ -73,19 +72,25 @@ class PoruchaController extends Controller
             $lokace .= ' › ' . $text;
         }
 
-        Porucha::create([
+        $porucha = Porucha::create([
             'Status_poruchy'  => $status,
             'Priorita'        => $validated['Priorita'],
             'Lokace'          => $lokace,
             'Lokace_text'     => $text !== '' ? $text : null,
             'IDLokace'        => $misto->IDLokace,
             'Popis'           => $validated['Popis'] ?? null,
-            'Fotografie'      => $fotografie,
             'Datum_nahlaseni' => now(),
             'IDUzivatel'      => $user->id,
             'IDKategorie'     => $validated['IDKategorie'],
             'IDTechnik'       => $technikId,
         ]);
+
+        // Uložení všech přiložených fotografií
+        foreach ($request->file('Fotografie', []) as $soubor) {
+            $porucha->fotografie()->create([
+                'Cesta' => $soubor->store('poruchy', 'public'),
+            ]);
+        }
 
         if ($request->input('redirect_to') === 'home') {
             return redirect()->route('home')->with('success', 'Porucha byla úspěšně nahlášena.');
@@ -97,7 +102,7 @@ class PoruchaController extends Controller
     // Detail poruchy včetně řešení
     public function show($id)
     {
-        $porucha = Porucha::with(['uzivatel', 'kategorie', 'technik', 'reseni'])->findOrFail($id);
+        $porucha = Porucha::with(['uzivatel', 'kategorie', 'technik', 'reseni', 'fotografie'])->findOrFail($id);
         $technici = User::whereIn('role', ['technik', 'spravce'])
             ->orderBy('surname')
             ->orderBy('name')
@@ -166,10 +171,10 @@ class PoruchaController extends Controller
     {
         abort_unless($request->user()?->isAdmin(), 403, 'Smazat poruchu může pouze správce.');
 
-        $porucha = Porucha::findOrFail($id);
+        $porucha = Porucha::with('fotografie')->findOrFail($id);
 
-        if ($porucha->Fotografie) {
-            Storage::disk('public')->delete($porucha->Fotografie);
+        foreach ($porucha->fotografie as $foto) {
+            Storage::disk('public')->delete($foto->Cesta);
         }
 
         $porucha->delete();

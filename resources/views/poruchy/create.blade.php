@@ -48,12 +48,7 @@
             </div>
 
             <div class="mb-4">
-                <label class="block font-medium text-sm mb-1">Fotografie (volitelné)</label>
-                <input type="file" name="Fotografie" accept="image/jpeg,image/png,image/webp" class="w-full border border-slate-300 p-2 rounded-lg text-sm bg-white">
-                <p class="mt-1 text-xs text-gray-500">JPG, PNG nebo WebP, max. 5 MB.</p>
-                @error('Fotografie')
-                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                @enderror
+                <x-nahrani-fotografii id="fotoUploadCreatePage" />
             </div>
 
             <div class="flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center gap-3 mt-6">
