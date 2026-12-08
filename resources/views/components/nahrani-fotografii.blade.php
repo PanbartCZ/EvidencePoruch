@@ -40,7 +40,7 @@ function initNahraniFotografii(root) {
     const maxBajtu = parseFloat(root.dataset.maxMb) * 1024 * 1024;
     const POVOLENE = ['image/jpeg', 'image/png', 'image/webp'];
 
-    // Soubory, které se skutečně odešlou (uživatel je může jednotlivě odebírat)
+    // Soubory, které se skutečně odešlou
     let soubory = [];
 
     function synchronizuj() {

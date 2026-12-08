@@ -11,7 +11,7 @@ use Illuminate\Validation\Rules\Password;
 class UserController extends Controller
 {
     /**
-     * Seznam uživatelů (trasu zabezpeč přes role:spravce).
+     * Seznam uživatelů
      */
     public function index()
     {
@@ -28,7 +28,7 @@ class UserController extends Controller
     }
 
     /**
-     * Uložení nového uživatele (registrace).
+     * Uložení nového uživatele
      */
     public function store(Request $request)
     {
@@ -58,7 +58,7 @@ class UserController extends Controller
             'email'    => $validated['email'],
             'phone'    => $validated['phone'],
             'password' => Hash::make($validated['password']),
-            'role'     => 'user', // natvrdo pro všechny registrace
+            'role'     => 'user',
         ]);
 
         return redirect()
@@ -85,7 +85,6 @@ class UserController extends Controller
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
 
-            // Všichni na úvodní stránku, obsah řeší HomeController podle role
             return redirect()->intended(route('home'));
         }
 

@@ -13,7 +13,6 @@ main {
     flex: 1;
 }
 
-/* Tlačítko "Smazat účet" na stránce profilu */
 .btn-delete {
     background: transparent;
     color: #f87171;

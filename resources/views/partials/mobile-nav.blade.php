@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
 <style>
-    /* Mobilní horní lišta a spodní navigace (zobrazuje se jen pod 768px) */
+    /* Mobilní horní lišta a spodní navigace*/
     .mobile-topbar,
     .mobile-bottom-nav {
         display: none;
@@ -176,7 +176,7 @@
             transition: all 0.18s ease;
         }
 
-        /* Jemné zvýraznění akčního tlačítka "+ Nahlásit", když zrovna není aktivní */
+        /* Jemné zvýraznění tlačítka Nahlásit*/
         .mobile-bottom-nav__item--create:not(.is-active) .mobile-bottom-nav__icon {
             background: #e0f2fe;
             color: #0284c7;
@@ -187,7 +187,7 @@
             font-weight: 600;
         }
 
-        /* AKTIVNÍ TLAČÍTKO: větší, vystouplé a výrazně zvýrazněné */
+        /* AKTIVNÍ TLAČÍTKO*/
         .mobile-bottom-nav__item.is-active {
             transform: translateY(-7px) scale(1.07);
             color: #1f2a44;
@@ -251,7 +251,7 @@
     </div>
 </div>
 
-{{-- Spodní mobilní navigace se zvětšením aktivní položky --}}
+{{-- Spodní mobilní navigace --}}
 <nav class="mobile-bottom-nav" aria-label="Mobilní navigace">
     <a href="{{ route('home') }}"
        class="mobile-bottom-nav__item {{ $isHomeRoute ? 'is-active' : '' }}"

@@ -2,7 +2,7 @@ import './bootstrap';
  
 document.addEventListener('DOMContentLoaded', () => {
  
-    /* ---------- Zobrazení / skrytí hesla ---------- */
+    /*Zobrazení / skrytí hesla*/
     document.querySelectorAll('.toggle-password').forEach((btn) => {
         btn.addEventListener('click', () => {
             const input = document.getElementById(btn.dataset.target);
@@ -18,22 +18,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
  
-    /* ---------- Toast ---------- */
+    /*Toast*/
     const toast = document.getElementById('toast');
     if (toast) {
         let timer;
  
         const closeToast = () => {
             clearTimeout(timer);
-            toast.dataset.closing = 'true';          // spustí animaci zmizení
-            setTimeout(() => toast.remove(), 400);   // odstranění z DOM
+            toast.dataset.closing = 'true';          
+            setTimeout(() => toast.remove(), 400);  
         };
  
         toast.querySelector('[data-toast-close]')?.addEventListener('click', closeToast);
-        timer = setTimeout(closeToast, 4000);        // automaticky po 4 s
+        timer = setTimeout(closeToast, 4000);       
     }
  
-    /* ---------- Potvrzovací okno ---------- */
+    /*Potvrzovací okno*/
     const modal = document.getElementById('confirm-modal');
     if (modal) {
         const title     = modal.querySelector('#confirm-title');

@@ -21,7 +21,6 @@
                 padding: 0 !important;
             }
 
-            /* karta s detailem na celou šířku, bez stínu */
             .print-card {
                 max-width: none !important;
                 box-shadow: none !important;
@@ -50,7 +49,7 @@
 
     <div class="print-card max-w-4xl mx-auto bg-white p-4 sm:p-6 rounded-xl shadow mb-6">
 
-        {{-- Horní řádek: zpět / tisk / smazat (při tisku skrytý) --}}
+        {{-- Horní řádek --}}
         <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-4">
             <a href="{{ route('poruchy.index') }}" class="text-sm text-[#2B4E9D] hover:underline">&larr; Zpět na přehled</a>
 
@@ -76,7 +75,6 @@
             </div>
         </div>
 
-        {{-- Řádek viditelný jen na papíře --}}
         <p class="print-only text-xs text-slate-500 mb-2">Vytištěno {{ now()->format('d.m.Y H:i') }}</p>
 
         <h1 class="text-xl sm:text-2xl font-bold mb-4 text-slate-800">Detail poruchy #{{ $porucha->IDPorucha }}</h1>
@@ -110,7 +108,7 @@
         </div>
 
         @if($isStaff)
-            <!-- Panel pro technika / správce: úprava stavu, priority a přiřazení technika (netiskne se) -->
+            <!-- Panel pro technika / správce-->
             <div class="no-print mb-6 bg-sky-50 border border-sky-200 p-4 rounded-xl">
                 <h2 class="text-base sm:text-lg font-bold text-sky-900 mb-3">Správa poruchy (Technik / Správce)</h2>
                 <form action="{{ route('poruchy.update', $porucha->IDPorucha) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-end">
@@ -166,7 +164,7 @@
         @endforelse
 
         @if($isStaff)
-            <!-- Formulář pro zapsání řešení technika (jen technik a správce, netiskne se) -->
+            <!-- Formulář pro zapsání řešení technika -->
             <div class="no-print">
                 <hr class="my-6">
                 <h3 class="text-base sm:text-lg font-bold mb-3 text-slate-800">Přidat záznam o řešení</h3>
