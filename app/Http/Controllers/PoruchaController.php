@@ -28,7 +28,7 @@ class PoruchaController extends Controller
         return view('poruchy.index', compact('poruchy', 'kategorie', 'technici'));
     }
 
-    // Formulář pro nahlášení nové poruchy
+    // Formulář nahlášení nové poruchy
     public function create()
     {
         $kategorie = KategoriePoruchy::orderBy('IDKategorie')->get();
@@ -36,7 +36,7 @@ class PoruchaController extends Controller
         return view('poruchy.create', compact('kategorie'));
     }
 
-    // Uložení nové poruchy do databáze (z Dashboardu i z Detailních poruch)
+    // Uložení nové poruchy do databáze
     public function store(Request $request)
     {
         $user = $request->user();
@@ -71,7 +71,7 @@ class PoruchaController extends Controller
 
         $misto = Lokace::findOrFail($validated['IDLokace']);
 
-        // Vlastní upřesnění místa ("Jiné") se přidá na konec cesty
+        // Vlastní upřesnění místa
         $text = trim($validated['Lokace_text'] ?? '');
         $lokace = $misto->plnaCesta();
         if ($text !== '') {
@@ -91,7 +91,7 @@ class PoruchaController extends Controller
             'IDTechnik'       => $technikId,
         ]);
 
-        // Uložení všech přiložených fotografií
+        // Uložení přiložených fotografií
         foreach ($request->file('Fotografie', []) as $soubor) {
             $porucha->fotografie()->create([
                 'Cesta' => $soubor->store('poruchy', 'public'),
@@ -105,7 +105,7 @@ class PoruchaController extends Controller
         return redirect()->route('poruchy.index')->with('success', 'Porucha byla úspěšně nahlášena.');
     }
 
-    // Detail poruchy včetně řešení
+    // Detail poruchy
     public function show($id)
     {
         $porucha = Porucha::with(['uzivatel', 'kategorie', 'technik', 'reseni', 'fotografie'])->findOrFail($id);
@@ -117,7 +117,7 @@ class PoruchaController extends Controller
         return view('poruchy.show', compact('porucha', 'technici'));
     }
 
-    // Úprava poruchy (z modálu na Dashboardu i z Detailu poruchy - jen technik a správce)
+    // Úprava poruchy 
     public function update(Request $request, $id)
     {
         abort_unless($request->user()?->isStaff(), 403, 'Nemáte oprávnění upravovat poruchu.');
@@ -172,7 +172,7 @@ class PoruchaController extends Controller
             ->with('success', 'Stav a údaje poruchy byly aktualizovány.');
     }
 
-    // Smazání poruchy (jen správce)
+    // Smazání poruchy
     public function destroy(Request $request, $id)
     {
         abort_unless($request->user()?->isAdmin(), 403, 'Smazat poruchu může pouze správce.');

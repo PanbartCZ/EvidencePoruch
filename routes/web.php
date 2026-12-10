@@ -10,7 +10,7 @@ use App\Http\Controllers\LokaceController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
-// Přihlášení je úvodní stránka
+// Přihlášení
 Route::get('/', fn () => auth()->check() ? redirect()->route('home') : view('prihlaseni'))->name('prihlaseni');
 Route::post('/prihlasovani', [UserController::class, 'login'])->name('prihlasovani');
 
@@ -18,16 +18,16 @@ Route::post('/prihlasovani', [UserController::class, 'login'])->name('prihlasova
 Route::get('/registrace', [UserController::class, 'create'])->name('registrace');
 Route::post('/registrace', [UserController::class, 'store'])->name('registrace.store');
 
-// Kontakt vidí všichni
+// Kontakt
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 
 // Jen pro přihlášené (všechny role: user, technik, spravce)
 Route::middleware('auth')->group(function () {
-    // Hlavní přehled poruch (Dashboard)
+    // Hlavní přehled poruch
     Route::get('/home', [DashboardController::class, 'index'])->name('home');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Jednotná správa poruch (čtení a nahlášení nové poruchy)
+    // Jednotná správa poruch
     Route::get('/poruchy', [PoruchaController::class, 'index'])->name('poruchy.index');
     Route::get('/poruchy/create', [PoruchaController::class, 'create'])->name('poruchy.create');
     Route::post('/poruchy', [PoruchaController::class, 'store'])->name('poruchy.store');
@@ -35,7 +35,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/lokace/deti/{id?}', [LokaceController::class, 'deti'])->name('lokace.deti');
 
-    // Profil uživatele
+    // Profil
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/heslo', [ProfileController::class, 'updatePassword'])->name('profile.heslo');
@@ -43,13 +43,13 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/odhlaseni', [UserController::class, 'logout'])->name('odhlaseni');
 
-    // Pouze Technik a Správce (úpravy poruch, změna stavů, přidávání řešení)
+    // Pouze Technik a Správce
     Route::middleware('role:spravce,technik')->group(function () {
         Route::put('/poruchy/{porucha}', [PoruchaController::class, 'update'])->name('poruchy.update');
         Route::post('/poruchy/{porucha}/reseni', [ReseniController::class, 'store'])->name('reseni.store');
     });
 
-    // Pouze Správce / Admin (mazání poruch a správa uživatelů)
+    // Pouze Správce
     Route::middleware('role:spravce')->group(function () {
         Route::delete('/poruchy/{porucha}', [PoruchaController::class, 'destroy'])->name('poruchy.destroy');
 

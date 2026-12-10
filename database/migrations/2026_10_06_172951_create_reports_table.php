@@ -13,9 +13,9 @@ return new class extends Migration
 {
     Schema::create('reports', function (Blueprint $table) {
         $table->id();
-        $table->string('mistnost');   // Např. A/305, B/Chodba
-        $table->string('kategorie');   // Např. IT, Elektro, Nábytek
-        $table->string('status');     // Nové, V Řešení, Vyřešeno
+        $table->string('mistnost');   
+        $table->string('kategorie');  
+        $table->string('status');     
         $table->timestamps();
     });
 }

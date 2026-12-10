@@ -68,10 +68,10 @@ class DatabaseSeeder extends Seeder
             $kategorieMap[$kat['Nazev']] = $record->IDKategorie;
         }
 
-        // Budovy, části, patra a místnosti (musí být před poruchami)
+        // Budovy, části, patra a místnosti
         $this->call(LokaceSeeder::class);
 
-        // Výchozí poruchy (jednotná tabulka pro Dashboard i Detailní přehled)
+        // Výchozí poruchy
         if (Porucha::count() === 0) {
             $misto364    = $this->najdiMisto(['OA', 'Hlavní budova', '3. patro', '364']);
             $mistoChodba = $this->najdiMisto(['OA', 'Hlavní budova', '3. patro']);
@@ -128,7 +128,7 @@ class DatabaseSeeder extends Seeder
         }
     }
 
-    // Najde místo podle názvů od budovy dolů, např. ['OA', 'Pavilon', '3. patro', 'P344']
+    // Najde místo podle názvů od budovy dolů
     private function najdiMisto(array $cesta): Lokace
     {
         $misto = null;

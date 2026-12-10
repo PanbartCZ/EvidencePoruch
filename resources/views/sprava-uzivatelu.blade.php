@@ -221,7 +221,7 @@
         applyFilter();
     }));
 
-    // specializace jen u technika + tlačítko Uložit až po změně
+    // specializace u technika
     document.querySelectorAll('[data-role-select]').forEach(select => {
         const row   = select.closest('[data-user-row]');
         const input = row.querySelector('[data-spec-input]');

@@ -34,7 +34,7 @@
 
 <div class="flex min-h-dvh md:h-screen md:overflow-hidden">
 
-    {{-- 1. LEVÝ PANEL (SEM PATŘÍ TVŮJ ASIDE / @include('partials.sidebar')) --}}
+    //1. BOČNÍ MENU
     <aside class="hidden md:flex w-64 bg-[#2B4E9D] flex-col justify-between p-4 shrink-0">
     <div>
         <div class="flex items-center gap-2 mb-8 text-white font-bold text-lg">
@@ -102,7 +102,6 @@
         @yield('header')
     </header>
 
-    {{-- Scrollovací oblast: jen obsah + patička --}}
     <div class="flex-1 flex flex-col md:overflow-y-auto">
         <main class="flex-1">
             @yield('maincontent')

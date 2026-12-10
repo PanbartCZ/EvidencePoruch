@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');                      // Jméno
-            $table->string('surname');                   // Příjmení
-            $table->string('email')->unique();           // E-mail (musí být unikátní)
-            $table->string('phone')->nullable();         // Telefon (nullable = nepovinné)
-            $table->string('role')->default('user');     // Role (výchozí: 'user')
-            $table->string('password');                  // Zašifrované heslo
-            $table->rememberToken();                     // Trvalé přihlášení
-            $table->timestamps();                        // created_at a updated_at
+            $table->string('name');                   
+            $table->string('surname');                  
+            $table->string('email')->unique();           
+            $table->string('phone')->nullable();         
+            $table->string('role')->default('user');     
+            $table->string('password');                  
+            $table->rememberToken();                     
+            $table->timestamps();                        
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

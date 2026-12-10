@@ -6,7 +6,7 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
  
-/* Animace pro toast a potvrzovací okno (třídy animate-toast-in atd.) */
+/* Animace pro toast a potvrzovací okno*/
 @theme {
     --animate-toast-in: toast-in 0.35s ease-out;
     --animate-toast-progress: toast-progress 4s linear forwards;
@@ -33,8 +33,6 @@
  
 /*
  * Základní styly jsou ve vrstvě "base", aby je Tailwind utility mohly přebít.
- * Pravidla mimo vrstvy mají vždy přednost před utilitami.
- * Reset margin/padding/box-sizing dělá Tailwind (preflight) sám.
  */
 @layer base {
     * {
@@ -61,7 +59,7 @@ body.app {
     background: #f4f6fb;
 }
  
-/* ---------- Pole s heslem (přihlášení, registrace, profil) ---------- */
+/*Pole s heslem*/
 .password-wrapper {
     position: relative;
 }
@@ -88,7 +86,7 @@ body.app {
  
 
  
-/* ---------- Komponenty (formuláře) ---------- */
+/*Komponenty*/
 @layer components {
     .panel {
         @apply rounded-2xl bg-white p-6 shadow-md sm:p-8;

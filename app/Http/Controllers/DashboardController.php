@@ -11,7 +11,6 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-        // Spočítáme stavy pro horní KPI karty z jednotné tabulky poruchy
         $stats = [
             'celkem'   => Porucha::count(),
             'nove'     => Porucha::where('Status_poruchy', 'Nové')->count(),

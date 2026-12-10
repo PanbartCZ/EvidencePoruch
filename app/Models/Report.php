@@ -9,11 +9,11 @@ class Report extends Model
 {
     use HasFactory;
 
-    // Seznam sloupců, které lze hromadně ukládat
+    // Seznam sloupců
     protected $fillable = [
         'mistnost',
         'kategorie',
         'status',
-        'budova', // Přidej sem všechny sloupce, které posíláš z formuláře
+        'budova',
     ];
 }

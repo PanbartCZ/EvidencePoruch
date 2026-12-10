@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->timestamps();
         });
 
-        // Přenos dosavadních fotografií (jedna fotka v poruchy.Fotografie) do nové tabulky
+        // Přenos dosavadních fotografií do nové tabulky
         DB::table('poruchy')
             ->whereNotNull('Fotografie')
             ->orderBy('IDPorucha')

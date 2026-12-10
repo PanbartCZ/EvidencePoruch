@@ -16,7 +16,6 @@
 
 <div class="mt-12 w-full bg-white text-sm text-[#5b6784]">
 
-        {{-- BAREVNÝ PROUŽEK (barvy stavů z přehledu) --}}
         <div class="flex h-1 w-full">
             <div class="flex-1 bg-[#DA1B21]"></div>
             

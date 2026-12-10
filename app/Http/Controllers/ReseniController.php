@@ -25,7 +25,7 @@ class ReseniController extends Controller
             'Popis_reseni'    => $validated['Popis_reseni'],
         ]);
 
-        // Automatická aktualizace stavu poruchy a přiřazení technika, pokud ještě není určen
+        // Automatická aktualizace stavu poruchy
         $porucha = Porucha::findOrFail($poruchaId);
         $novyStatus = $validated['Datum_dokonceni'] ? 'Vyřešeno' : 'V řešení';
 

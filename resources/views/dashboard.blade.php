@@ -41,8 +41,6 @@
     $navInactive = 'text-white/85 hover:bg-white/15 hover:text-white';
     $nav = fn (bool $active) => $navBase . ' ' . ($active ? $navActive : $navInactive);
 @endphp
-    {{-- ===== TOAST ===== --}}
-
 
     @include('partials.mobile-nav')
     @include('modal')
@@ -456,7 +454,7 @@
     </div>
 </div>
     @if($isStaff)
-    <!-- MODAL - RYCHLÁ EDITACE PORUCHY (jen technik a správce) -->
+    <!-- MODAL - RYCHLÁ EDITACE PORUCHY -->
     <div id="editModal" class="fixed inset-0 bg-black/40 hidden flex items-end sm:items-center justify-center p-3 sm:p-4 z-[950]">
     <div class="bg-white rounded-2xl sm:rounded-xl shadow-lg w-full max-w-md overflow-hidden">
         <div class="modal-scroll max-h-[88dvh] overflow-y-auto p-5 sm:p-6">
@@ -572,7 +570,7 @@
         if (params.get('nahlasit') === '1') {
             openCreateModal();
 
-            // odstraní parametr z URL, ať se modal neotevře znovu po refreshi
+            // odstraní parametr z URL
             params.delete('nahlasit');
             const qs = params.toString();
             history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : ''));
