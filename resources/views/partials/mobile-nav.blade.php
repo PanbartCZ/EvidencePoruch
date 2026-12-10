@@ -5,8 +5,10 @@
     $isHomeRoute = request()->routeIs('home', 'dashboard');
     $isPoruchyRoute = request()->routeIs('poruchy.index', 'poruchy.show');
     $isCreateRoute = request()->routeIs('poruchy.create');
+    $isPoruchyIndex = request()->routeIs('poruchy.index');
     $isContactRoute = request()->routeIs('contact');
     $isUsersRoute = request()->routeIs('sprava-uzivatelu');
+    $isLokaceRoute = request()->routeIs('sprava-lokaci*');
     $isProfileRoute = request()->routeIs('profile');
 @endphp
 
@@ -46,9 +48,9 @@
             justify-content: space-between;
             gap: 10px;
             padding: 0 14px;
-            background: #1f2a44;
+            background: #4669CA;
             color: #ffffff;
-            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.16);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
         }
 
         .mobile-topbar__brand {
@@ -70,8 +72,8 @@
             width: 32px;
             height: 32px;
             border-radius: 10px;
-            background: rgba(56, 189, 248, 0.2);
-            color: #38bdf8;
+            background: #ffffff;
+            color: #2B4E9D;
             font-size: 1.05rem;
             flex-shrink: 0;
         }
@@ -88,8 +90,8 @@
             font-weight: 700;
             padding: 3px 8px;
             border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.14);
-            color: #e2e8f0;
+            background: #191A2E;
+            color: #ffffff;
         }
 
         .mobile-topbar__icon-btn {
@@ -113,8 +115,18 @@
         }
 
         .mobile-topbar__icon-btn.is-active {
-            background: #0284c7;
-            border-color: #38bdf8;
+            background: #ffffff;
+            border-color: #ffffff;
+            color: #2B4E9D;
+        }
+
+        .mobile-topbar__icon-btn--logout {
+            background: #DA1B21;
+            border-color: #DA1B21;
+        }
+
+        .mobile-topbar__icon-btn--logout:active {
+            background: #b81519;
         }
 
         /* Spodní navigace */
@@ -178,35 +190,35 @@
 
         /* Jemné zvýraznění tlačítka Nahlásit*/
         .mobile-bottom-nav__item--create:not(.is-active) .mobile-bottom-nav__icon {
-            background: #e0f2fe;
-            color: #0284c7;
+            background: #E8EEFB;
+            color: #2B4E9D;
         }
 
         .mobile-bottom-nav__item--create:not(.is-active) .mobile-bottom-nav__label {
-            color: #0369a1;
+            color: #2B4E9D;
             font-weight: 600;
         }
 
         /* AKTIVNÍ TLAČÍTKO*/
         .mobile-bottom-nav__item.is-active {
             transform: translateY(-7px) scale(1.07);
-            color: #1f2a44;
+            color: #2B4E9D;
         }
 
         .mobile-bottom-nav__item.is-active .mobile-bottom-nav__icon {
             width: 46px;
             height: 46px;
             border-radius: 16px;
-            background: linear-gradient(135deg, #1f2a44 0%, #0284c7 100%);
+            background: #2B4E9D;
             color: #ffffff;
             font-size: 1.35rem;
-            box-shadow: 0 8px 18px rgba(2, 132, 199, 0.34);
+            box-shadow: 0 8px 18px rgba(43, 78, 157, 0.34);
         }
 
         .mobile-bottom-nav__item.is-active .mobile-bottom-nav__label {
             font-size: 0.72rem;
             font-weight: 700;
-            color: #1f2a44;
+            color: #2B4E9D;
         }
 
         .mobile-bottom-nav__item.is-active::after {
@@ -214,7 +226,7 @@
             width: 14px;
             height: 3px;
             border-radius: 9999px;
-            background: #0284c7;
+            background: #2B4E9D;
             margin-top: 1px;
         }
     }
@@ -240,11 +252,16 @@
                aria-label="Kontakty" title="Kontakty">
                 <i class="bi bi-telephone-fill"></i>
             </a>
+            <a href="{{ route('sprava-lokaci') }}"
+               class="mobile-topbar__icon-btn {{ $isLokaceRoute ? 'is-active' : '' }}"
+               aria-label="Správa místností" title="Správa místností">
+                <i class="bi bi-building-gear"></i>
+            </a>
         @endif
 
         <form method="POST" action="{{ route('odhlaseni') }}" class="m-0">
             @csrf
-            <button type="submit" class="mobile-topbar__icon-btn" aria-label="Odhlásit se" title="Odhlásit se">
+            <button type="submit" class="mobile-topbar__icon-btn mobile-topbar__icon-btn--logout" aria-label="Odhlásit se" title="Odhlásit se">
                 <i class="bi bi-box-arrow-right"></i>
             </button>
         </form>
@@ -271,7 +288,7 @@
         <span class="mobile-bottom-nav__label">Poruchy</span>
     </a>
 
-    @if($isHomeRoute)
+    @if($isHomeRoute || $isPoruchyIndex)
         <button type="button"
                 onclick="if (typeof openCreateModal === 'function') { openCreateModal(); } else { window.location.href='{{ route('poruchy.create') }}'; }"
                 class="mobile-bottom-nav__item mobile-bottom-nav__item--create">

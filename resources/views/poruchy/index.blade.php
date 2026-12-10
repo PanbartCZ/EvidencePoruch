@@ -1,28 +1,21 @@
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hlášení poruch - Přehled</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="[https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css](https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css)">
-</head>
-@vite(['resources/css/app.css', 'resources/js/app.js'])
-<body class="bg-gray-100 p-4 sm:p-8 mobile-has-nav">
-    @php
-        $u = auth()->user();
-        $isStaff = $u?->isStaff() ?? false;
-        $isAdmin = $u?->isAdmin() ?? false;
-    @endphp
+@extends('layouts.default')
 
-    @include('partials.mobile-nav')
-    @include('modal')
-    @include('toast')
+@section('title', 'Detailní poruchy | Hlášení poruch')
 
-    <div class="max-w-6xl mx-auto bg-white p-4 sm:p-6 rounded-xl shadow">
+@section('header')
+@endsection
+
+@section('maincontent')
+@php
+    $u = auth()->user();
+    $isStaff = $u?->isStaff() ?? false;
+    $isAdmin = $u?->isAdmin() ?? false;
+@endphp
+
+    <div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-6">
         <div class="flex flex-wrap justify-between items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
             <div>
-                <a href="{{ route('home') }}" class="hidden md:inline text-sm text-blue-600 hover:underline">&larr; Zpět na dashboard</a>
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3 mt-1">
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Přehled hlášených poruch</h1>
                     @if($u)
@@ -32,9 +25,9 @@
                     @endif
                 </div>
             </div>
-            <a href="{{ route('poruchy.create') }}" class="w-full sm:w-auto text-center bg-blue-600 text-white px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium hover:bg-blue-700">
+            <button type="button" onclick="openCreateModal()" class="w-full sm:w-auto cursor-pointer text-center bg-blue-600 text-white px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium hover:bg-blue-700">
                 + Nahlásit poruchu
-            </a>
+            </button>
         </div>
 
         <!-- MOBILNÍ KARTY (< md) -->
@@ -175,5 +168,6 @@
             </table>
         </div>
     </div>
-</body>
-</html>
+</div>
+@include('partials.nahlasit-modal')
+@endsection

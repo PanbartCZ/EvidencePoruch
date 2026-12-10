@@ -46,7 +46,11 @@ class LokaceSeeder extends Seeder
                             ],
                             [
                                 'Nazev' => '3. patro', 'Typ' => 'patro',
+<<<<<<< HEAD
+                                'mistnosti' => ['2C','2D','2E','358','362','365','367','Spisovna'],
+=======
                                 'mistnosti' => ['2C','2D','2E','358','362','364','367','Spisovna'],
+>>>>>>> ef5174c8880afb6de5b5df73c835e8753c4f18c7
                             ],
                         ],
                     ],

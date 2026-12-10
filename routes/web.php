@@ -62,6 +62,12 @@ Route::middleware('auth')->group(function () {
             ]);
         })->name('sprava-uzivatelu');
 
+        // Správa místností (budovy, patra, učebny) - jen správce
+        Route::get('/spravaLokaci', [LokaceController::class, 'sprava'])->name('sprava-lokaci');
+        Route::post('/sprava-lokaci', [LokaceController::class, 'store'])->name('sprava-lokaci.store');
+        Route::put('/sprava-lokaci/{lokace}', [LokaceController::class, 'update'])->name('sprava-lokaci.update');
+        Route::delete('/sprava-lokaci/{lokace}', [LokaceController::class, 'destroy'])->name('sprava-lokaci.destroy');
+
         Route::delete('/sprava-uzivatelu/{user}', [UserController::class, 'destroy'])
             ->name('sprava-uzivatelu.destroy');
         Route::put('/sprava-uzivatelu/{user}', [UserController::class, 'update'])

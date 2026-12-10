@@ -83,6 +83,9 @@
                 <a href="{{ route('sprava-uzivatelu') }}" class="{{ $nav(request()->routeIs('sprava-uzivatelu*')) }}">
                     <span>Správa uživatelů</span>
                 </a>
+                <a href="{{ route('sprava-lokaci') }}" class="{{ $nav(request()->routeIs('sprava-lokaci*')) }}">
+                    <span>Správa místností</span>
+                </a>
             @endif
         </nav>
     </div>
