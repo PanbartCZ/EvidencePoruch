@@ -1,59 +1,150 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Evidence poruch
+ 
+Webová aplikace pro hlášení a evidenci technických poruch v budovách (např. ve škole). Uživatelé nahlašují závady, technici je řeší a zapisují postup řešení a správce spravuje uživatele i celý systém.
+ 
+Aplikace je dostupná na adrese **https://poruchy.oa-vm.cz** a je postavená na frameworku **Laravel 12** (PHP 8.2+).
+ 
+---
+ 
+## Obsah
+ 
+1. [Uživatelské role](#uživatelské-role)
+2. [Registrace a přihlášení](#registrace-a-přihlášení)
+3. [Přehled (dashboard)](#přehled-dashboard)
+4. [Nahlášení poruchy](#nahlášení-poruchy)
+5. [Detail poruchy](#detail-poruchy)
+6. [Řešení poruchy (technik a správce)](#řešení-poruchy-technik-a-správce)
+7. [Kontakty](#kontakty)
+8. [Správa uživatelů (správce)](#správa-uživatelů-správce)
+9. [Můj profil](#můj-profil)
+10. [Správa místností (správce)](#správa-místností-správce)
+ 
+---
+ 
+## Uživatelské role
+ 
+| Akce | Uživatel | Technik | Správce |
+|---|:---:|:---:|:---:|
+| Prohlížení přehledu a seznamu poruch | ✓ | ✓ | ✓ |
+| Nahlášení nové poruchy | ✓ | ✓ | ✓ |
+| Úprava profilu, změna hesla | ✓ | ✓ | ✓ |
+| Změna stavu, priority a přiřazení technika | | ✓ | ✓ |
+| Zápis záznamu o řešení | | ✓ | ✓ |
+| Mazání poruch | | | ✓ |
+| Správa uživatelů (role, mazání) | | | ✓ |
+| Správa místností (přidávání, úprava, mazání) | | | ✓ |
+ 
+Každý nově registrovaný účet dostane roli **Uživatel**. Roli technika nebo správce může přidělit pouze správce.
+ 
+---
+ 
+## Registrace a přihlášení
+ 
+**Registrace:** Na přihlašovací stránce zvolte registraci a vyplňte jméno, příjmení, e-mail, telefonní číslo a heslo (alespoň 8 znaků, zadává se dvakrát). E-mail i telefonní číslo musí být ve správném formátu a nesmí být v systému již registrované.
+ 
+**Přihlášení:** Zadejte e-mail a heslo. Po přihlášení se zobrazí hlavní přehled.
+ 
+**Pamatovat si mě:** Pokud při přihlášení zaškrtnete políčko „Pamatovat si mě“, nebudete se při příští návštěvě adresy **https://poruchy.oa-vm.cz/home** muset znovu přihlašovat.
+ 
+---
+ 
+## Přehled (dashboard)
+ 
+Hlavní stránka po přihlášení obsahuje:
+ 
+- **Statistiky** – celkový počet hlášení a počty poruch ve stavech *Nové*, *V řešení* a *Vyřešeno*.
+- **Filtr** – vyhledávání podle čísla poruchy, lokace, popisu nebo kategorie a výběr konkrétní lokace a stavu. Tlačítkem **Filtrovat** filtr použijete, tlačítkem **Vynulovat** ho zrušíte.
+- **Tabulku hlášení** – datum, budova/místnost, kategorie, priorita a stav. Kliknutím na poruchu otevřete její detail.
+- **Graf hlášení podle stavů**.
+ 
+V menu najdete také odkazy **Nahlásit poruchu**, **Detailní poruchy**, **Můj profil**, **Kontakty** a pro správce navíc **Správa uživatelů** a **Správa místností**.
+ 
+V horní liště je vyhledávací pole, pomocí kterého můžete z kterékoli stránky vyhledat poruchy podle zadaných slov. Vpravo se zobrazuje jméno přihlášeného uživatele, ikona s jeho iniciálami a role. Kliknutím na kteroukoli z těchto položek přejdete na stránku **Můj profil**.
+ 
+---
+ 
+## Nahlášení poruchy
+ 
+1. Klikněte na **Nahlásit poruchu**.
+2. Vyberte **kategorii** závady:
+   - HW / Počítače
+   - SW / Aplikace
+   - Síť / Internet
+   - Elektro
+   - Nábytek
+   - Ostatní / Údržba
+3. Zvolte **prioritu**: Nízká, Střední, Vysoká nebo Kritická.
+4. Vyberte **lokaci** postupně podle budovy, části budovy, patra a místnosti. Místo můžete volitelně upřesnit vlastním textem.
+5. Napište **popis závady** (nejvýše 2000 znaků).
+6. Volitelně přiložte **fotografie** – nejvýše 5 souborů ve formátu JPG, PNG nebo WebP, každý do velikosti 10 MB.
+7. Odešlete formulář.
+ 
+Porucha nahlášená běžným uživatelem má vždy stav **Nové** a nemá zatím přiřazeného technika. Technik nebo správce může při nahlašování rovnou nastavit stav i technika.
+ 
+---
+ 
+## Detail poruchy
+ 
+Detail poruchy zobrazuje stav, prioritu, lokaci, kategorii, datum nahlášení, oznamovatele, přiřazeného technika, popis závady, přiložené fotografie a historii záznamů o řešení.
+ 
+- Odkazem **← Zpět na přehled** se vrátíte na hlavní stránku.
+- Tlačítkem **Tisk** otevřete náhled tisku detailu poruchy.
+ 
+---
+ 
+## Řešení poruchy (technik a správce)
+ 
+Technici a správci mají na detailu poruchy k dispozici sekci **Správa poruchy**, kde mohou:
+ 
+- změnit **stav** (Nové → V řešení → Vyřešeno),
+- změnit **prioritu**,
+- **přiřadit technika** (nebo zvolit „Nepřiřazeno“).
+ 
+V sekci **Přidat záznam o řešení** se zapisuje postup práce: datum zahájení, datum dokončení a popis řešení (povinný). K jedné poruše lze zapsat více záznamů, které se zobrazují v části **Záznamy řešení**.
+ 
+Správce může poruchu také **smazat** tlačítkem **Smazat** v tabulce na přehledu.
+ 
+---
+ 
+## Kontakty
+ 
+Na stránce **Kontakty** si může každý uživatel zobrazit kontakty na správce a techniky. U každého kontaktu je uvedeno:
+ 
+- jméno,
+- e-mail,
+- telefonní číslo,
+- specializace (pouze u techniků).
+ 
+Mezi kontakty na správce a na techniky lze jednoduše přepínat.
+ 
+---
+ 
+## Správa uživatelů (správce)
+ 
+Stránka **Správa uživatelů** zobrazuje všechny účty seřazené podle role (správci, technici, uživatelé). Správce zde může:
+ 
+- změnit **roli** uživatele (Uživatel / Technik / Správce),
+- u technika vyplnit **specializaci** (u role Technik je povinná),
+- **smazat** uživatele.
+ 
+---
+ 
+## Můj profil
+ 
+Na stránce **Můj profil** může každý uživatel:
+ 
+- změnit jméno, příjmení, e-mail a telefon (**Uložit změny**),
+- změnit heslo – zadá současné heslo a dvakrát nové (**Změnit heslo**),
+- **smazat svůj účet** – pro potvrzení je nutné zadat heslo.
+ 
+---
+ 
+## Správa místností (správce)
+ 
+Stránka **Správa místností** zobrazuje stromovou strukturu všech místností uspořádanou podle budov, částí budov a pater. Správce zde může:
+ 
+- přidat novou budovu (**Přidat budovu**),
+- přidat novou část budovy, patro nebo místnost (**Přidat**),
+- upravit název položky (**Upravit**),
+- smazat budovu, část budovy, patro nebo místnost (**Smazat**).
+ 
