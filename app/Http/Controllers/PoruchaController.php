@@ -19,7 +19,13 @@ class PoruchaController extends Controller
             ->orderByDesc('IDPorucha')
             ->get();
 
-        return view('poruchy.index', compact('poruchy'));
+        $kategorie = KategoriePoruchy::orderBy('IDKategorie')->get();
+        $technici = User::whereIn('role', ['technik', 'spravce'])
+            ->orderBy('surname')
+            ->orderBy('name')
+            ->get();
+
+        return view('poruchy.index', compact('poruchy', 'kategorie', 'technici'));
     }
 
     // Formulář pro nahlášení nové poruchy

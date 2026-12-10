@@ -25,11 +25,11 @@ class LokaceSeeder extends Seeder
                         'deti' => [
                             [
                                 'Nazev' => '1. patro', 'Typ' => 'patro',
-                                'mistnosti' => ['P129', 'P149', 'INFO'],
+                                'mistnosti' => ['1C', '101', '129','149','150','151','Info','Šatna'],
                             ],
                             [
                                 'Nazev' => '2. patro', 'Typ' => 'patro',
-                                'mistnosti' => ['P208', 'P209', 'P217', 'FF-P'],
+                                'mistnosti' => ['201', '202', '203', '204','205','207','208','209','216','217'],
                             ],
                         ],
                     ],
@@ -38,15 +38,15 @@ class LokaceSeeder extends Seeder
                         'deti' => [
                             [
                                 'Nazev' => '1. patro', 'Typ' => 'patro',
-                                'mistnosti' => ['Sborovna', 'Ředitelna', 'Sekretariát', 'Vestibul', 'Školní bufet', '113', '114'],
+                                'mistnosti' => ['113','114','Vestibul','Šatna','Ředitelna','Sekretariát','Sborovna'],
                             ],
                             [
                                 'Nazev' => '2. patro', 'Typ' => 'patro',
-                                'mistnosti' => ['243', '248', '254'],
+                                'mistnosti' => ['1E','2A','2B','243','248','254','255','Spisovna'],
                             ],
                             [
                                 'Nazev' => '3. patro', 'Typ' => 'patro',
-                                'mistnosti' => ['364', '367'],
+                                'mistnosti' => ['2C','2D','2E','358','362','365','367','Spisovna'],
                             ],
                         ],
                     ],
@@ -55,15 +55,15 @@ class LokaceSeeder extends Seeder
                         'deti' => [
                             [
                                 'Nazev' => '1. patro', 'Typ' => 'patro',
-                                'mistnosti' => ['125', '126', 'P128', 'Tělocvična'],
+                                'mistnosti' => ['1A','1B','1C','1D','125', '126', '128', 'Tělocvična'],
                             ],
                             [
                                 'Nazev' => '2. patro', 'Typ' => 'patro',
-                                'mistnosti' => ['3A-P', '3B-P', '3C-P', '3D-P', '3E-P', '231'],
+                                'mistnosti' => ['3A', '3B', '3C', '3D', '3E', '231','234'],
                             ],
                             [
                                 'Nazev' => '3. patro', 'Typ' => 'patro',
-                                'mistnosti' => ['4A-P', '4B-P', '4C-P', '4D-P', 'P344', '339'],
+                                'mistnosti' => ['4A', '4B', '4C', '4D', '344', '339'],
                             ],
                         ],
                     ],
@@ -78,11 +78,15 @@ class LokaceSeeder extends Seeder
                     ],
                     [
                         'Nazev' => '2. patro', 'Typ' => 'patro',
-                        'mistnosti' => ['204V', '205V', '207V', '208V', '209V', 'Aula', '211'],
+                        'mistnosti' => ['204', '205', '207', '208', '209','211','212','Tělocvična','Aula'],
                     ],
                     [
                         'Nazev' => '3. patro', 'Typ' => 'patro',
-                        'mistnosti' => ['304V', '305V', '306V', '309V', '310V', '308', 'Ateliér'],
+                        'mistnosti' => ['304', '305', '306','308', '309', '310'],
+                    ],
+                    [
+                        'Nazev' => '4. patro', 'Typ' => 'patro',
+                        'mistnosti' => ['404', '405', '406','408', '409', '410','411'],
                     ],
                 ],
             ],

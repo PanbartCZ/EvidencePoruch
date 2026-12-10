@@ -46,7 +46,7 @@
             <a href="{{ route('home') }}" class="{{ $nav(request()->routeIs('home')) }}">
                 <span>Přehled</span>
             </a>
-           @if(request()->routeIs('home'))
+           @if(request()->routeIs('home') || request()->routeIs('poruchy.index'))
     <button type="button" onclick="openCreateModal()" class="{{ $nav(false) }} w-full text-left cursor-pointer">
         <span>Nahlásit Poruchu</span>
     </button>
@@ -68,6 +68,9 @@
             @if($isAdmin)
                 <a href="{{ route('sprava-uzivatelu') }}" class="{{ $nav(request()->routeIs('sprava-uzivatelu*')) }}">
                     <span>Správa uživatelů</span>
+                </a>
+                <a href="{{ route('sprava-lokaci') }}" class="{{ $nav(request()->routeIs('sprava-lokaci*')) }}">
+                    <span>Správa místností</span>
                 </a>
             @endif
         </nav>
